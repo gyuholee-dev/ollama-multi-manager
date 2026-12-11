@@ -4,7 +4,7 @@ export interface LogLine {
   ts: number; // ms
   src: string; // "app" or an instance's name
   m: string;
-  level: 'info' | 'warn';
+  level: 'debug' | 'info' | 'warn';
 }
 
 /** A line as the store keeps it, with a number that stays with it: the page keeps each line's own element (and a selection in it) while other lines come and go. */

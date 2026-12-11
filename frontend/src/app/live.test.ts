@@ -63,3 +63,27 @@ describe('live updates', () => {
     expect(useUiStore.getState().status).toContain('two'); // the footer shows the newest line again
   });
 });
+
+describe('the line of the footer', () => {
+  const output = (m: string, ts = 2000) => ({ ts, src: 'worker-1', m, level: 'debug' as const });
+
+  it('is not changed by what an instance prints (debug), which the log section still has', () => {
+    pushLog(line('worker-1 is ready'));
+    pushLog(output('time=... level=INFO source=routes.go'));
+    expect(useUiStore.getState().status).toContain('worker-1 is ready');
+    expect(useLogStore.getState().lines).toHaveLength(2);
+  });
+
+  it('shows warnings as well as info', () => {
+    pushLog({ ts: 3000, src: 'app', m: 'careful', level: 'warn' });
+    expect(useUiStore.getState().status).toContain('careful');
+  });
+
+  it('after a pause, is the last line at info or above, not an output line that came later', () => {
+    setFrozen(true);
+    pushLog(line('Stopped worker-1'));
+    pushLog(output('[GIN] 200 GET /api/tags', 4000));
+    setFrozen(false);
+    expect(useUiStore.getState().status).toContain('Stopped worker-1');
+  });
+});

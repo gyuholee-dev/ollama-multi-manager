@@ -21,9 +21,13 @@ let pending = empty();
 
 export const isFrozen = (): boolean => useUiStore.getState().frozen;
 
+/** The line of the footer: the last of the lines at info level and above (what an instance's own process prints is debug: only the log section shows it). */
+const footerText = (line: LogLine): string => `[${hms(line.ts)}] ${line.m}`;
+const inFooter = (line: LogLine): boolean => line.level !== 'debug';
+
 function showLog(line: LogLine): void {
   useLogStore.getState().add(line);
-  useUiStore.getState().setStatus(`[${hms(line.ts)}] ${line.m}`);
+  if (inFooter(line)) useUiStore.getState().setStatus(footerText(line));
 }
 
 export function pushLog(line: LogLine): void {
@@ -71,8 +75,8 @@ export function setFrozen(on: boolean, quiet = false): void {
   pending = empty();
   if (p.snap) useMonitorStore.getState().setSnap(p.snap);
   p.logs.forEach(showLog);
-  const last = useLogStore.getState().lines.at(-1);
-  if (last) ui.setStatus(`[${hms(last.ts)}] ${last.m}`);
+  const last = useLogStore.getState().lines.filter(inFooter).at(-1);
+  if (last) ui.setStatus(footerText(last));
   p.pulls.forEach((task) => usePullStore.getState().upsert(task));
   p.removed.forEach((id) => usePullStore.getState().remove(id));
   useInstancesStore.getState().loadSoon(); // whatever changed meanwhile: ask again

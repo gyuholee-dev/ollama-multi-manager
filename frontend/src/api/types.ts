@@ -194,7 +194,7 @@ export interface Snapshot {
 export interface LogEvent {
   type: 'log';
   instance: number; // 0 = the app itself
-  level: 'info' | 'warn';
+  level: 'debug' | 'info' | 'warn';
   ts: number; // seconds
   msg: string;
 }

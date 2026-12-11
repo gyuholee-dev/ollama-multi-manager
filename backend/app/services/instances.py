@@ -303,12 +303,12 @@ class InstanceManager:
     def _publish_status(self, iid: int) -> None:
         self.hub.publish({"type": "instance", "id": iid, "status": self.status(iid)})
 
-    def _log(self, iid: int, level: str, msg: str, *, output: bool = False) -> None:
-        """iid 0 = the app itself. `output`: a line the instance's own process printed: it is for the log screen and the log file (debug level for the logger, which
-        the terminal does not show), not for the terminal."""
+    def _log(self, iid: int, level: str, msg: str) -> None:
+        """iid 0 = the app itself. `level` ("debug", "info", "warn") is decided here for the logger and for the page alike: what an instance's own process
+        prints is "debug" (the log screen and the files have it; the terminal and the footer of the page show info and above)."""
         entry = {"type": "log", "instance": iid, "level": level, "ts": time.time(), "msg": msg}
         self.logs.setdefault(iid, deque(maxlen=LOG_LINES)).append(entry)
-        log.log(logging.DEBUG if output else logging.WARNING if level == "warn" else logging.INFO, "[%s] %s", iid or "app", msg)
+        log.log({"debug": logging.DEBUG, "warn": logging.WARNING}.get(level, logging.INFO), "[%s] %s", iid or "app", msg)
         self.hub.publish(entry)
 
     def recent_logs(self, iid: int | None, limit: int = 200) -> list[dict[str, Any]]:
@@ -413,13 +413,13 @@ class InstanceManager:
                 for ln in lines:
                     text = ln.decode("utf-8", "replace").rstrip("\r")
                     if not is_poll_noise(text):
-                        self._log(h.iid, "info", text, output=True)
+                        self._log(h.iid, "debug", text)
                 continue
             if not alive:
                 break
             await asyncio.sleep(0.3)
         if buf and not is_poll_noise(buf.decode("utf-8", "replace")):
-            self._log(h.iid, "info", buf.decode("utf-8", "replace"), output=True)
+            self._log(h.iid, "debug", buf.decode("utf-8", "replace"))
 
     async def _watch(self, h: Handle) -> None:
         code = await h.proc.wait()
