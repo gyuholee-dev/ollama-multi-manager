@@ -936,21 +936,21 @@ section.off .tog .material-icons {
   transform: none;
 }
 
-.body {
+.section__panel {
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows 0.25s ease;
 }
-.body > div {
+.section__panel > .section__inner {
   min-height: 0;
   overflow: hidden;
   transition: opacity 0.25s ease, visibility 0s;
 }
 
-section.off .body {
+section.off .section__panel {
   grid-template-rows: 0fr;
 }
-section.off .body > div {
+section.off .section__panel > .section__inner {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0s 0.25s;
@@ -1571,7 +1571,7 @@ dialog:not(#pop) .dbody,
 }
 
 .logs {
-  height: var(--log-h);
+  height: 200px;
 }
 
 .ilog {

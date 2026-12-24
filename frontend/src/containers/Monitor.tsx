@@ -50,13 +50,13 @@ export function Monitor() {
   const available = ['CPU', 'RAM', ...(devices.length ? devices.map((_, n) => `GPU-${n}`) : ['GPU'])];
   const memName = memoryLabel(devices, t);
   const tabs = (
-    <div id="mtabs" className="tabs">
+    <div className="tabs">
       {available.map((k) => <button key={k} className={`small${monOff.includes(k) ? '' : ' on'}`} onClick={() => toggleMon(k)}>{k}</button>)}
     </div>
   );
   const sys = snap?.system;
   if (!sys) {
-    return <Section id="mon" tabs={tabs}><div id="mon" className="mon"><div className="sub" style={{ gridColumn: '1/-1' }}>{t('sum.empty')}</div></div></Section>;
+    return <Section id="mon" tabs={tabs}><div className="mon"><div className="sub" style={{ gridColumn: '1/-1' }}>{t('sum.empty')}</div></div></Section>;
   }
 
   const show = (k: string) => available.includes(k) && !monOff.includes(k);
@@ -177,7 +177,7 @@ export function Monitor() {
 
   return (
     <Section id="mon" tabs={tabs}>
-      <div id="mon" className="mon">
+      <div className="mon">
         {boxes.length ? boxes : <div className="sub" style={{ gridColumn: '1/-1' }}>{t('sum.empty')}</div>}
       </div>
     </Section>

@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 <link rel="stylesheet" href="style.css">
 <header><h1 id="app-title">Ollama Multi Manager</h1><div class="btns"><button onclick="openNew()" data-i-aria="hdr.new" data-i-tip="hdr.new" data-tip-collapsed><i class="material-icons">add</i><span data-i="hdr.new"></span></button><button id="hb-models" onclick="togglePage('models')" data-i-aria="hdr.models" data-i-tip="hdr.models" data-tip-collapsed><i class="material-icons">storage</i><span data-i="hdr.models"></span></button><button id="hb-settings" onclick="togglePage('settings')" data-i-aria="hdr.settings" data-i-tip="hdr.settings" data-tip-collapsed><i class="material-icons">settings</i><span data-i="hdr.settings"></span></button></div></header>
-<div class="views" id="views"><div class="views__scrim" onclick="closePage()"></div><div class="views__track"><div class="view" id="v-main"><main><section data-t="sum"><div id="utabs" class="tabs"></div><div id="sum" class="sum"></div></section><section data-t="mon"><div id="mtabs" class="tabs"></div><div id="mon" class="mon"></div></section><section data-t="inst"><div id="stabs" class="tabs"></div><div id="grid" class="grid"></div></section><section data-t="logs"><div id="ltabs" class="tabs"></div><div class="sh__tools" id="ltools"></div><div id="lbox" class="lbox"><div class="logbox nowrap"><div id="logs" class="logs" data-copy-area=""></div></div></div></section></main></div><div class="view" id="v-page" inert><main class="mwm"><div class="mwin page" id="pgbody"></div></main></div></div></div><footer><div><span class="l"><span class="material-icons">bug_report</span><span id="status" class="status" data-copy-area=""></span></span><a id="ver" class="ver" href="https://github.com/gyuholee-dev/ollama-multi-manager" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span id="vert">ollama-multi-manager v0.1.0</span></a></div></footer>
+<div class="views" id="views"><div class="views__scrim" onclick="closePage()"></div><div class="views__track"><div class="view" id="v-main"><main><section data-t="sum"><div class="tabs"></div><div class="sum"></div></section><section data-t="mon"><div class="tabs"></div><div class="mon"></div></section><section data-t="inst"><div class="tabs"></div><div class="grid"></div></section><section data-t="logs"><div class="tabs"></div><div class="sh__tools" id="ltools"></div><div class="lbox"><div class="logbox nowrap"><div class="logs" data-copy-area=""></div></div></div></section></main></div><div class="view" id="v-page" inert><main class="mwm"><div class="mwin page" id="pgbody"></div></main></div></div></div><footer><div><span class="l"><span class="material-icons">bug_report</span><span class="status" data-copy-area=""></span></span><a class="ver" href="https://github.com/gyuholee-dev/ollama-multi-manager" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span id="vert">ollama-multi-manager v0.1.0</span></a></div></footer>
 <dialog id="det"></dialog>
 <dialog id="pop" class="popup" aria-live="assertive"></dialog>
 <dialog id="dlg"><h3><span class="ttl" data-i="new.title"></span> <button type="button" class="inline" style="float:right" onclick="dlg.close()"><span class="material-icons">close</span></button></h3>
@@ -65,7 +65,7 @@ let list=[
  {id:6,name:'worker-6',port:11440,gpu:0,exp:[Date.now()+5*60000],models:['qwen2.5:3b-instruct-q4_K_M'],ctx:4096,keep:5,loaded:['qwen2.5:3b-instruct-q4_K_M · 2.1 GB'],state:'running'},
  {id:7,name:'worker-7',port:11441,gpu:1,models:['mistral:7b-instruct-q4_K_M'],ctx:4096,keep:5,loaded:[],state:'stopped'}];
 const ext={get name(){return t('ext.name')},port:11434,exp:[Date.now()+4*60000],ctx:4096,keep:15,loaded:['qwen2.5:3b-instruct-q4_K_M · 2.1 GB']};
-const $=id=>document.getElementById(id),by=id=>list.find(i=>i.id==id);
+const $=id=>document.getElementById(id),$$=s=>document.querySelector(s),by=id=>list.find(i=>i.id==id);
 const logs=[],lf={v:'all',wrap:false},hms=t=>new Date(t).toLocaleTimeString('en-GB'),
  // the log's syntax highlighting, as in lib/logHighlight.ts
  LOG_TOKEN=/(?<dim>(?<![\w.])(?:time=\S+|level=(?:INFO|DEBUG)\b|source=\S+))|(?<msg>(?<=(?<![\w.])msg=)(?:"(?:\\.|[^"\\])*"|\S+))|(?<str>"(?:\\.|[^"\\])*")|(?<status>(?<=\| )[1-5]\d\d(?= \|))|(?<word>\b(?:GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b)|(?<err>\b(?:ERROR|FATAL|[Ee]rror|[Ff]ailed|panic)\b)|(?<warn>\b(?:WARN|WARNING|[Ww]arning)\b)|(?<key>(?<![\w.])[A-Za-z_][\w.]*=)/g,
@@ -82,16 +82,16 @@ const logs=[],lf={v:'all',wrap:false},hms=t=>new Date(t).toLocaleTimeString('en-
  // as lib/logScroll.ts: a drag does not scroll past the end of the line under the pointer
  limitDrag=(box,y)=>{const from=box.scrollLeft,clamp=()=>{const f=box.getBoundingClientRect(),at=Math.min(Math.max(y,f.top+1),f.top+box.clientHeight-1),l=[...box.children].find(c=>c.getBoundingClientRect().bottom>at);if(!l)return;const max=Math.max(from,l.getBoundingClientRect().right-f.left+box.scrollLeft+6-box.clientWidth);if(box.scrollLeft>max)box.scrollLeft=max},move=e=>{y=e.clientY;clamp()},stop=()=>{removeEventListener('mousemove',move);removeEventListener('mouseup',stop);box.removeEventListener('scroll',clamp)};addEventListener('mousemove',move);addEventListener('mouseup',stop);box.addEventListener('scroll',clamp)},
  BT=()=>`<button class="ibtn" title="${t('btn.copy')}"><span class="material-icons">content_copy</span></button><button class="ibtn" data-tip="${t('btn.clear')}"><span class="material-icons">delete_sweep</span></button>`,
- log=(m,src='app')=>{logs.push({ts:Date.now(),src,m});if(logs.length>300)logs.shift();$('status').textContent=`[${hms(logs.at(-1).ts)}] ${m}`;renderLogs();renderSum()},
- renderLogs=()=>{const srcs=['app',...new Set(logs.map(e=>e.src).filter(x=>x!='app'))],l=$('logs');if(lf.v!='all'&&!srcs.includes(lf.v))lf.v='all';
-  $('ltabs').innerHTML=['all',...srcs].map(x=>`<button class="small${x==lf.v?' on':''}" onclick="setLf(this.dataset.s)" data-s="${x}">${x=='all'?t('log.all'):x=='app'?t('log.app'):x=='default'?t('ext.name'):x}</button>`).join('');
+ log=(m,src='app')=>{logs.push({ts:Date.now(),src,m});if(logs.length>300)logs.shift();$$('.status').textContent=`[${hms(logs.at(-1).ts)}] ${m}`;renderLogs();renderSum()},
+ renderLogs=()=>{const srcs=['app',...new Set(logs.map(e=>e.src).filter(x=>x!='app'))],l=$$('.logs');if(lf.v!='all'&&!srcs.includes(lf.v))lf.v='all';
+  $$('[data-t="logs"] .tabs').innerHTML=['all',...srcs].map(x=>`<button class="small${x==lf.v?' on':''}" onclick="setLf(this.dataset.s)" data-s="${x}">${x=='all'?t('log.all'):x=='app'?t('log.app'):x=='default'?t('ext.name'):x}</button>`).join('');
   $('ltools').innerHTML=WB()+`<button class="ibtn" title="${t('btn.copy')}" onclick="copyLogs()"><span class="material-icons">content_copy</span></button><button class="ibtn" data-tip="${t('btn.clear')}" onclick="clearLogs()"><span class="material-icons">delete_sweep</span></button>`;
   const end=l.scrollTop+l.clientHeight>=l.scrollHeight-4;l.innerHTML=logs.filter(e=>lf.v=='all'||e.src==lf.v).map(e=>logLine(e,lf.v=='all')).join('');if(end)l.scrollTop=l.scrollHeight;markMore(l)},
- setLf=v=>{lf.v=v;renderLogs();$('logs').scrollTop=$('logs').scrollHeight},
+ setLf=v=>{lf.v=v;renderLogs();$$('.logs').scrollTop=$$('.logs').scrollHeight},
  clearLogs=()=>{for(let k=logs.length-1;k>=0;k--)if(lf.v=='all'||logs[k].src==lf.v)logs.splice(k,1);renderLogs()},
  _drag=addEventListener('mousedown',e=>{const b=e.target.closest?.('.logbox.nowrap>div');if(b&&e.button==0)limitDrag(b,e.clientY)}),
  _more=addEventListener('scroll',e=>{if(e.target.matches?.('.logbox>div:first-child'))markMore(e.target)},true),
- copyLogs=()=>navigator.clipboard?.writeText($('logs').textContent);
+ copyLogs=()=>navigator.clipboard?.writeText($$('.logs').textContent);
 const set=async(id,state,ms=900)=>{const n=by(id).name,run=state=='running';
  if(run){const r=roomOf(by(id).gpu||'auto'),need=(by(id).models||[]).map(m=>models.find(x=>x.n==m)?.gb||0).sort((a,b)=>b-a).slice(0,2).reduce((a,x)=>a+x,0);
   if(r&&need>0){if(need>r.cap&&!await umaWarn(need,r))return}
@@ -119,17 +119,17 @@ const POOL=64,POOLUSED=21.8,roomOf=g=>{if(!GPUS.length)return null;const avail=M
 GSYS=1.6,gOf=i=>{const g=i.gpu||'auto';return g=='cpu'?-1:g=='auto'?(i===ext?1:0):+g},
  vramByGpu=()=>{const all=[ext,...list];return GPUS.map((_,g)=>{const parts=all.map((i,n)=>({name:i.name,v:gOf(i)==g?GB(i.loaded):0,col:`hsl(${n*70+210} 60% 55%)`})).filter(p=>p.v),used=GSYS+parts.reduce((t,p)=>t+p.v,0);return {parts,used,total:GVRAM[g],pct:Math.round(used/GVRAM[g]*100)}})};
 function renderSum(){
- $('utabs').innerHTML=SUMS.map(k=>`<button class="small${sumOn.has(k)?' on':''}" onclick="togSum('${k}')">${t('sum.'+k)}</button>`).join('');
+ $$('[data-t="sum"] .tabs').innerHTML=SUMS.map(k=>`<button class="small${sumOn.has(k)?' on':''}" onclick="togSum('${k}')">${t('sum.'+k)}</button>`).join('');
  const c=s=>list.filter(i=>i.state==s).length,all=[ext,...list],pct=Math.max(...vramByGpu().map(g=>g.pct)),
   models=all.reduce((t,i)=>t+i.loaded.length,0),warn=c('unreachable')+(pct>cfg.vramWarn?1:0),errs=logs.filter(e=>/timed out|unreachable|error|failed/i.test(e.m)).length;
- $('sum').innerHTML=[
+ $$('.sum').innerHTML=[
   sbox('ins',[cell(t('c.total'),list.length),cell(t('c.running'),c('running')),cell(t('c.stopped'),c('stopped')),cell(t('c.unreach'),c('unreachable'))]),
   sbox('usage',[cell(memN(),memOk()?pct:'-',memOk()?'%':'',memOk()&&pct>cfg.vramWarn?'--warn':''),cell(t('c.mem'),34,'%'),cell(t('c.models'),models,t('u.cnt'))]),
   sbox('perf',[cell(t('c.reqs'),2,t('u.case')),cell(t('c.latency'),1.4,' s'),cell(t('c.speed'),87,' tok/s')]),
   sbox('status',[cell(t('c.warn'),warn?warn:t('c.ok'),warn?t('u.case'):'',warn?'--warn':'--ok'),cell(t('c.errs'),errs,t('u.case')),cell(t('c.mon'),cfg.extMon?t('c.on'):t('c.off'),cfg.extMon?` :${cfg.monPort}`:''),cell(t('c.updated'),hms(Date.now()).slice(0,5)) ]) ].join('')||`<div class="sub" style="grid-column:1/-1">${t('sum.empty')}</div>`}
 function render(){
- $('mtabs').innerHTML=monTabs().map(t=>`<button class="small${monOff.has(t)?'':' on'}" onclick="togMon('${t}')">${t}</button>`).join('');
- $('stabs').innerHTML=SO.map(([k,x])=>`<button class="small${so.k==k?' on':''}" onclick="setSort('${k}')">${t(x)}${so.k==k?mi(so.d>0?'arrow_upward':'arrow_downward'):''}</button>`).join('');
+ $$('[data-t="mon"] .tabs').innerHTML=monTabs().map(t=>`<button class="small${monOff.has(t)?'':' on'}" onclick="togMon('${t}')">${t}</button>`).join('');
+ $$('[data-t="inst"] .tabs').innerHTML=SO.map(([k,x])=>`<button class="small${so.k==k?' on':''}" onclick="setSort('${k}')">${t(x)}${so.k==k?mi(so.d>0?'arrow_upward':'arrow_downward'):''}</button>`).join('');
  const runL=list.filter(i=>i.state=='running'),wt=i=>GB(i.loaded)||1,wsum=runL.reduce((a,i)=>a+wt(i),0),share=(i,total)=>total*wt(i)/wsum,anyRun=runL.length>0,S=t('mon.system'),O=t('mon.other'),V=vramByGpu(),used=V.reduce((t,g)=>t+g.used,0),total=V.reduce((t,g)=>t+g.total,0),pct=total?Math.round(used/total*100):0,pmax=V.length?Math.max(...V.map(g=>g.pct)):0;
  const mb=(t,v,body,w='',lbl=t)=>!monOff.has(t)?`<div class="sb"><div class="top" style="margin:0"><span class="ti${lbl!==t?' named':''}">${lbl}</span><span class="sub"${w}>${v}</span></div>${body}</div>`:'',
   bar=(ps,off,mk)=>`<div class="bar${off?' off':''}">${ps.filter(p=>p[1]>0&&p[4]!='mark').map(p=>`<i title="${p[0]}" style="width:${p[1]}%;background:${p[2]}"></i>`).join('')}${mk>0&&mk<100?`<u class="mk" style="left:${mk}%"></u>`:''}</div>`,
@@ -146,13 +146,13 @@ function render(){
       mem=headRow(D.unified?t('mon.unified'):'VRAM',`${g.pct}% · ${g.used.toFixed(1)} / ${g.total.toFixed(1)} GB`+(Math.abs(g.total-64)<0.5?'':' · ALL 64 GB'),1,g.pct>cfg.vramWarn)+bar(pp,false,g.total/64*100)+leg(pp)}
     else{const pp=[[S,GSYS/g.total*100,'var(--sub)',GSYS.toFixed(1)+' GB'],...ps.map(p=>[p.name,p.v/g.total*100,p.col,p.v.toFixed(1)+' GB'])];mem=headRow(D.unified?t('mon.unified'):'VRAM',`${g.pct}% · ${g.used.toFixed(1)} / ${g.total} GB`,1,g.pct>cfg.vramWarn)+bar(pp)+leg(pp)}
     return mb(`GPU-${n}`,'',util+mem,'',`GPU-${n}<span class="name"> · ${GPUS[n]}</span>`)});
- $('mon').innerHTML=[
+ $$('.mon').innerHTML=[
   mb('CPU',t('mon.cpu',{pct:23,n:12}),bar([...runL.map(i=>[i.name,share(i,9),`hsl(${list.indexOf(i)*70+210} 60% 55%)`]),[O,14,'var(--sub)']])+leg([...runL.map(i=>[i.name,share(i,9),`hsl(${list.indexOf(i)*70+210} 60% 55%)`,Math.round(share(i,9))+'%']),[O,14,'var(--sub)','14%']]),'','CPU<span class="name"> · '+CPUNAME+'</span>'),
   mb('RAM','34% · 21.8 / 64 GB',bar([[S,15/64*100,'var(--sub)'],...runL.map(i=>[i.name,share(i,6.8)/64*100,`hsl(${list.indexOf(i)*70+210} 60% 55%)`])])+leg([[S,15,'var(--sub)','15.0 GB'],...runL.map(i=>[i.name,share(i,6.8),`hsl(${list.indexOf(i)*70+210} 60% 55%)`,share(i,6.8).toFixed(1)+' GB'])]),'','RAM<span class="name"> · '+MEMNAME+'</span>'),
   ...gpuBoxes()
  ].join('')||`<div class="sub" style="grid-column:1/-1">${t('sum.empty')}</div>`;
  renderSum();
- $('grid').innerHTML=sorted().map(i=>`<div class="card"><div class="top"><span class="ti">${i.name}</span><span class="badge ${i.state}">${stL(i.state)}</span></div>
+ $$('.grid').innerHTML=sorted().map(i=>`<div class="card"><div class="top"><span class="ti">${i.name}</span><span class="badge ${i.state}">${stL(i.state)}</span></div>
   ${portLine(i.port,i.ctx,i.loaded)}
   ${i.loaded.length?i.loaded.map((x,n)=>loadedBox(x,(i.exp||[])[n]||Date.now(),i.keep)).join(''):`<div class="model" style="color:var(--sub)">${t('card.none')}</div>`}<div class="btns">${btns(i)}</div></div>`).join('')+
   (`<div class="card ext"><div class="top"><span class="ti">${ext.name}</span><span class="badge">${mi('lock')}${t('ext.managed')}</span></div>${portLine(ext.port,ext.ctx,ext.loaded)}${loadedBox(ext.loaded[0],ext.exp[0],5)}</div>`)}
@@ -240,8 +240,8 @@ const imCol=new Set(),
 secify=host=>host.querySelectorAll('#dt > .box').forEach((box,n)=>{const head=box.querySelector('.fgroup__title'),title=head.querySelector('[data-tip]').textContent,parts=[...box.querySelectorAll(':scope > .mpart')];box.querySelector('.fgroup__head').remove();
  const sec=document.createElement('section');sec.dataset.t='im'+n;sec.className=imCol.has(n)?'off':'';
  parts.forEach(f=>{f.hidden=imHide.has(f.dataset.k)});box.hidden=parts.every(f=>f.hidden);
- sec.innerHTML=`<div class="sh"><h3>${head.innerHTML}</h3><div class="tabs">${parts.map(f=>`<button class="small${imHide.has(f.dataset.k)?'':' on'}" data-k="${f.dataset.k}">${f.querySelector('.mpart__title [data-tip]').textContent.replace(/\s*[(（][^)）]*[)）]\s*$/,'')}</button>`).join('')}</div><button class="tog">${mi('expand_more')}</button></div><div class="body"><div></div></div>`;
- box.replaceWith(sec);sec.querySelector('.body > div').append(box);
+ sec.innerHTML=`<div class="sh"><h3>${head.innerHTML}</h3><div class="tabs">${parts.map(f=>`<button class="small${imHide.has(f.dataset.k)?'':' on'}" data-k="${f.dataset.k}">${f.querySelector('.mpart__title [data-tip]').textContent.replace(/\s*[(（][^)）]*[)）]\s*$/,'')}</button>`).join('')}</div><button class="tog">${mi('expand_more')}</button></div><div class="section__panel"><div class="section__inner"></div></div>`;
+ box.replaceWith(sec);sec.querySelector('.section__inner').append(box);
  const tg=sec.querySelector('.tog'),lbl=()=>{const h=t(sec.classList.contains('off')?'sec.show':'sec.hide');tg.title=h;tg.setAttribute('aria-label',`${title} ${h}`)};lbl();
  tg.onclick=()=>{sec.classList.toggle('off');imCol.has(n)?imCol.delete(n):imCol.add(n);lbl()};
  sec.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;imHide.has(k)?imHide.delete(k):imHide.add(k);showMon(curMon)})});
@@ -401,8 +401,8 @@ function doCreate(ms,port){
  list.push({id:Date.now(),name:$('n').value,port,models:ms,ctx:2048*2**($('cx').value-1),keep:KEEP[$('kp').value],maxLoaded:+$('mlr').value,parallel:+$('npr').value,gpu:$('gp').value,flash:$('fa').checked,kvq:$('kvq').value,loaded:[],state:'stopped'});log(`Created ${$('n').value} (port ${port})`,$('n').value);render()}
 document.querySelectorAll('dialog').forEach(d=>{const out=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};let down=false;d.addEventListener('mousedown',e=>down=e.target==d&&out(e));d.addEventListener('click',e=>{if(down&&e.target==d&&out(e)){if(d.id=='det'&&detDirty())askDiscard().then(y=>{if(y)d.close()});else d.close()}down=false})});
 $('det').addEventListener('cancel',e=>{if(detDirty()){e.preventDefault();askDiscard().then(y=>{if(y)det.close()})}});$('det').addEventListener('close',()=>{detDraft=null});
-document.querySelectorAll('main > section').forEach(s=>{const w=document.createElement('div'),i=document.createElement('div');w.className='body';i.append(...s.children);w.append(i);s.append(w);s.insertAdjacentHTML('afterbegin',`<div class="sh"><h3 data-i="sec.${s.dataset.t}"></h3><button class="tog">${mi('expand_more')}</button></div>`);
- const b=s.querySelector('.tog');{const c={sum:'utabs',mon:'mtabs',logs:'ltabs',inst:'stabs'}[s.dataset.t];if(c)b.before($(c));if(s.dataset.t=='logs')b.before($('ltools'))}b.onclick=()=>{s.classList.toggle('off');secLbl(s)}});
+document.querySelectorAll('main > section').forEach(s=>{const w=document.createElement('div'),i=document.createElement('div');w.className='section__panel';i.className='section__inner';i.append(...s.children);w.append(i);s.append(w);s.insertAdjacentHTML('afterbegin',`<div class="sh"><h3 data-i="sec.${s.dataset.t}"></h3><button class="tog">${mi('expand_more')}</button></div>`);
+ const b=s.querySelector('.tog');{const c=s.querySelector('.tabs');if(c)b.before(c);if(s.dataset.t=='logs')b.before($('ltools'))}b.onclick=()=>{s.classList.toggle('off');secLbl(s)}});
 const secLbl=s=>{const b=s.querySelector('.tog'),h=t(s.classList.contains('off')?'sec.show':'sec.hide');b.title=h;b.setAttribute('aria-label',`${t('sec.'+s.dataset.t)} ${h}`)};
 $('vert').textContent='ollama-multi-manager '+VERSION;const sd=(ago,src,m)=>logs.push({ts:Date.now()-ago*1000,src,m});
 sd(900,'app','Loaded settings from database');sd(895,'app','Restoring instances from last session');

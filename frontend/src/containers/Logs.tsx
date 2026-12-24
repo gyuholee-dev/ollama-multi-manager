@@ -20,7 +20,7 @@ export function Logs() {
 
   const label = (name: string) => (name === 'all' ? t('log.all') : name === 'app' ? t('log.app') : name);
   const tabs = (
-    <div id="ltabs" className="tabs">
+    <div className="tabs">
       {['all', ...sources].map((name) => (
         <button key={name} className={`small${name === active ? ' on' : ''}`} onClick={() => setFilter(name)}>{label(name)}</button>
       ))}
@@ -29,7 +29,7 @@ export function Logs() {
 
   return (
     <Section id="logs" tabs={tabs} tools={<><WrapButton /><CopyButton text={() => text} disabled={!text} /><ClearButton onClear={() => clear(active)} disabled={!text} /></>}>
-      <div id="lbox" className="lbox"><LogArea id="logs" name="logs" lines={shown} source={active === 'all'} resetKey={active} /></div>
+      <div className="lbox"><LogArea name="logs" lines={shown} source={active === 'all'} resetKey={active} /></div>
     </Section>
   );
 }

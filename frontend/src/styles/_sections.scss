@@ -42,22 +42,23 @@ section.off .tog .material-icons {
   transform: none;
 }
 
-.body {
+// a section folds as a fold does (_fold.scss): the panel's one grid row goes 1fr <-> 0fr, the inner element is clipped to it
+.section__panel {
   display: grid;
   grid-template-rows: 1fr;
   transition: grid-template-rows .25s ease;
 
-  > div {
+  > .section__inner {
     min-height: 0;
     overflow: hidden;
     transition: opacity .25s ease,visibility 0s;
   }
 }
 
-section.off .body {
+section.off .section__panel {
   grid-template-rows: 0fr;
 
-  > div {
+  > .section__inner {
     opacity: 0;
     visibility: hidden;
     transition: opacity .25s ease,visibility 0s .25s;

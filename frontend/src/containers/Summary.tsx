@@ -59,14 +59,14 @@ export function Summary() {
   const anyBox = SUMS.some((k) => sumOn.includes(k));
 
   const tabs = (
-    <div id="utabs" className="tabs">
+    <div className="tabs">
       {SUMS.map((k) => <button key={k} className={`small${sumOn.includes(k) ? ' on' : ''}`} onClick={() => toggleSum(k)}>{t(`sum.${k}`)}</button>)}
     </div>
   );
 
   return (
     <Section id="sum" tabs={tabs}>
-      <div id="sum" className="sum">
+      <div className="sum">
         <Box id="ins">
           <Cell label={t('c.total')} value={views.length} />
           <Cell label={t('c.running')} value={count('running')} />

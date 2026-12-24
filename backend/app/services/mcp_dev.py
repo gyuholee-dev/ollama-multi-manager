@@ -93,7 +93,7 @@ def register_ui_tools(server: MCPServer, shots: DevBridge) -> None:
 
     @server.tool(annotations=READ_ONLY)
     async def find_elements(selector: str, text: str | None = None, limit: int = 20, instance_id: int | None = None) -> dict[str, Any]:
-        """Elements of the app's screen that a CSS selector names (for example "button", ".card button", "#logs"), optionally only those whose text or label
+        """Elements of the app's screen that a CSS selector names (for example "button", ".card button", ".logs"), optionally only those whose text or label
         contains `text`: for each its index among the matches (what the other tools take as `index`), tag, id, class, text, label, whether it is visible,
         disabled or inert (something is open over it), its position and size on screen, and a checkbox's state or an input's value. instance_id: the monitor
         window of that instance (it has to be open); without it the main window, of which the monitor panel is a part. Looks only."""

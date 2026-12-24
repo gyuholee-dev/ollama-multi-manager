@@ -71,8 +71,9 @@
   color: var(--sub);
 }
 
+// the main view's: ten whole lines, so that no half line shows at the top when scrolled to the end (the box: 228px with its padding)
 .logs {
-  height: var(--log-h);
+  height: 200px;
 }
 
 .ilog {

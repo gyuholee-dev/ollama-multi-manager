@@ -81,7 +81,7 @@ export function ServerInstances() {
   const sorted = sortViews(views, sortKey, sortDir);
 
   const tabs = (
-    <div id="stabs" className="tabs">
+    <div className="tabs">
       {SORTS.map(([key, label]) => (
         <button key={key} className={`small${sortKey === key ? ' on' : ''}`} onClick={() => sortBy(key)}>
           {t(label)}{sortKey === key && <Icon name={sortDir > 0 ? 'arrow_upward' : 'arrow_downward'} />}
@@ -92,7 +92,7 @@ export function ServerInstances() {
 
   return (
     <Section id="inst" tabs={tabs}>
-      <div id="grid" className="grid">
+      <div className="grid">
         {sorted.map((i) => <InstanceCard key={i.id} i={i} />)}
         {external && (
           <div className="card ext">

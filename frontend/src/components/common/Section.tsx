@@ -34,7 +34,7 @@ export function Section({ id, title, hint: about, tabs, tools, children }: Props
           <Icon name="expand_more" />
         </button>
       </div>
-      <div className="body"><div>{children}</div></div>
+      <div className="section__panel"><div className="section__inner">{children}</div></div>
     </section>
   );
 }

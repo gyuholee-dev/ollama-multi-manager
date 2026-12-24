@@ -7,7 +7,6 @@ import { LogLine } from './LogLine';
 import { ScrollBars } from './ScrollBars';
 
 interface Props {
-  id?: string;
   name: 'logs' | 'ilog'; // the log of the main view, or an instance's in its monitor
   lines: StoredLine[];
   source?: boolean; // each line names where it is from
@@ -15,7 +14,7 @@ interface Props {
 }
 
 /** A scrolling log: it follows the newest line, and shows which lines go on to the right when wrapping is off. */
-export function LogArea({ id, name, lines, source = false, resetKey }: Props) {
+export function LogArea({ name, lines, source = false, resetKey }: Props) {
   const wrap = useUiStore((s) => s.logWrap);
   const box = useRef<HTMLDivElement>(null);
   const atEnd = useRef(true);
@@ -42,7 +41,7 @@ export function LogArea({ id, name, lines, source = false, resetKey }: Props) {
   // a selection in the log is what the shell's "Copy" menu takes
   return (
     <div className={wrap ? 'logbox' : 'logbox nowrap'}>
-      <div id={id} className={name} ref={box} data-copy-area="" onScroll={mark} onMouseDown={(e) => { if (!wrap && e.button === 0) limitDragScroll(e.currentTarget, e.clientY); }}>
+      <div className={name} ref={box} data-copy-area="" onScroll={mark} onMouseDown={(e) => { if (!wrap && e.button === 0) limitDragScroll(e.currentTarget, e.clientY); }}>
         {lines.map((l) => <LogLine key={l.id} line={l} source={source} />)}
       </div>
       <ScrollBars box={box} />
