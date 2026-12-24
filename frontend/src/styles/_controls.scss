@@ -237,3 +237,19 @@ dialog .box,
     background: light-dark(color-mix(in srgb,var(--accent) 89%,#000),color-mix(in srgb,var(--accent) 37%,#000));
   }
 }
+
+// the page's tooltip (TipHost.tsx)
+.tipbox {
+  position: fixed;
+  inset: auto; // placed by the component, not centred like a popover by default
+  margin: 0;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(0,0,0,.3);
+  font-size: .75rem;
+  line-height: 1.5;
+}

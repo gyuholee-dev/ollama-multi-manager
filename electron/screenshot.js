@@ -152,13 +152,13 @@ async function takeScreenshot(webContents, kind, {
 // The package's messages are English and for developers (they go to the log). What the page shows is written here, by the error's code.
 const FAILURE_TEXT = {
   ko: {
-    TOO_LARGE: e => `이미지가 너무 큽니다${e.details?.maxSide ? ` (한 변 최대 ${e.details.maxSide}px)` : ''}`,
-    NO_ELEMENT: () => '선택한 엘리먼트를 찾을 수 없습니다',
-    TIMEOUT: e => `엘리먼트를 고르지 않아 취소되었습니다${e.details?.pickTimeoutMs ? ` (${Math.round(e.details.pickTimeoutMs / 1000)}초)` : ''}`,
-    DETACHED: () => '촬영 중 디버거 연결이 끊어졌습니다',
-    NOT_ATTACHABLE: () => '다른 디버거(개발자 도구 등)가 붙어 있어 촬영할 수 없습니다',
-    INVALID_OPTION: () => '촬영 옵션이 올바르지 않습니다',
-    CDP_ERROR: () => '화면을 캡처하는 중 오류가 났습니다',
+    TOO_LARGE: e => `이미지가 너무 큽니다.${e.details?.maxSide ? ` 한 변은 최대 ${e.details.maxSide}px입니다.` : ''}`,
+    NO_ELEMENT: () => '선택한 요소를 찾을 수 없습니다',
+    TIMEOUT: e => `${e.details?.pickTimeoutMs ? `${Math.round(e.details.pickTimeoutMs / 1000)}초 동안 ` : ''}요소를 선택하지 않아 취소했습니다`,
+    DETACHED: () => '캡처 중 디버거 연결이 끊어졌습니다',
+    NOT_ATTACHABLE: () => '개발자 도구 같은 다른 디버거가 연결되어 있어 캡처할 수 없습니다',
+    INVALID_OPTION: () => '캡처 옵션이 올바르지 않습니다',
+    CDP_ERROR: () => '화면을 캡처하는 중 오류가 발생했습니다',
   },
   en: {
     TOO_LARGE: e => `The image is too large${e.details?.maxSide ? ` (at most ${e.details.maxSide}px on a side)` : ''}`,

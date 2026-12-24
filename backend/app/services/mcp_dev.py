@@ -31,7 +31,7 @@ def dev_instructions(control: bool = False) -> str:
             "JPEG): ask for quality full only when the detail needs it. A window that is hidden (in the tray, minimized) can only be photographed as it is "
             "on screen (kind viewport): call get_app_state first to see which windows are shown.")
     if control:
-        text += (" click_element, type_text, press_key, scroll_element and set_element_value operate the app's screen as a person does (any button "
+        text += (" click_element, type_text, press_key, scroll_element, set_element_value and reload_page operate the app's screen as a person does (any button "
                  "can be pressed, the delete buttons too: the app asks before it deletes); find_elements and get_page_text only look. Find the "
                  "element first, and look (take_screenshot) to check what a click did.")
     return text
@@ -137,3 +137,10 @@ def register_ui_tools(server: MCPServer, shots: DevBridge) -> None:
         """The text that is on the app's screen (of the element `selector` names, or of the whole page), at most `max_chars` (up to 20000). It can include
         what was asked and answered, as the screen does."""
         return await act("text", selector=selector, max_chars=max_chars, instance_id=instance_id)
+
+    @server.tool(annotations=UI)
+    async def reload_page(instance_id: int | None = None) -> dict[str, Any]:
+        """Load the page of the main window again (or of the monitor window of instance_id), from the files as they are now: a change of the frontend
+        shows without restarting the app (a change of the backend or of the desktop shell needs a restart). Instances keep running. What was open on
+        the page (a dialog, a panel, typed text) is gone."""
+        return await act("reload", instance_id=instance_id)

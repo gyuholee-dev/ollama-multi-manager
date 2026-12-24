@@ -88,6 +88,12 @@ export function Monitor() {
   // One box per GPU: its use on the first row, its memory (VRAM, or UMA when shared with the CPU) on the second.
   const gpuBox = (g: GpuUsage, n: number) => {
     const d = g.device;
+    // Every running instance has its share of the bar, with nothing in it until it has a model loaded here, so that it grows and shrinks
+    // in place. An empty share is not listed in the legend ('gap').
+    const held = mine.map((x) => {
+      const v = g.parts.find((p) => p.name === x.name)?.v ?? 0;
+      return { name: x.name, v, col: x.color, kind: v > 0 ? undefined : 'gap' as const };
+    });
     const util = d.supports.util && d.util_percent != null ? `${d.util_percent}%` : '-';
     const temp = d.supports.temp && d.temperature_c != null ? `${d.temperature_c}°C` : '-';
     // Use of the GPU, split by instance where the driver can tell (NVIDIA); otherwise the whole of it is one figure
@@ -110,8 +116,8 @@ export function Monitor() {
       const pct = (v: number) => (v / ramTotal) * 100;
       // the legend lists them in this order: the GPU's own use, the instances', the GPU's maximum, then the system's
       const segments: Segment[] = [
-        ...(other > 0.05 ? [[t('mon.gpuOther'), pct(other), 'var(--sub)', `${other.toFixed(1)} GB`] as Segment] : []),
-        ...g.parts.map((p): Segment => [p.name, pct(p.v), p.col, `${p.v.toFixed(1)} GB`]),
+        [t('mon.gpuOther'), other > 0.05 ? pct(other) : 0, 'var(--sub)', `${other.toFixed(1)} GB`, other > 0.05 ? undefined : 'gap'],
+        ...held.map((p): Segment => [p.name, pct(p.v), p.col, `${p.v.toFixed(1)} GB`, p.kind]),
         [t('mon.gpuMax', { limit: g.total.toFixed(1) }), 0, 'var(--text)', '', 'mark'],
         ['', pct(free), 'transparent', '', 'gap'],
         [systemLabel, pct(system), 'var(--line)', `${system.toFixed(1)} GB`],
@@ -127,7 +133,7 @@ export function Monitor() {
       const other = Math.max(0, g.used - g.parts.reduce((a, p) => a + p.v, 0));
       const segments: Segment[] = [
         [systemLabel, (other / g.total) * 100, 'var(--sub)', `${other.toFixed(1)} GB`],
-        ...g.parts.map((p): Segment => [p.name, (p.v / g.total) * 100, p.col, `${p.v.toFixed(1)} GB`]),
+        ...held.map((p): Segment => [p.name, (p.v / g.total) * 100, p.col, `${p.v.toFixed(1)} GB`, p.kind]),
       ];
       memory = (
         <>

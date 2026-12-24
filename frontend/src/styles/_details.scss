@@ -36,6 +36,21 @@
   text-align: right;
 }
 
+// an item whose value is several lines (the models in the details): the label stays beside the first one
+.fld.fld--list {
+  align-items: flex-start;
+
+  .fld__label {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--row-h) - 1px); // one row (1px of it is the hairline)
+  }
+
+  .ml {
+    padding: var(--row-trim) 0; // its first line level with the label
+  }
+}
+
 .lm + .lm {
   margin-top: 8px;
 }

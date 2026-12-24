@@ -1,5 +1,5 @@
 // Developer mode only: what an MCP client may do on the screen of the app, besides looking at it: find elements, click, type, press a key, scroll, set
-// a value, read the text. The listener of listener.js hands the request here (POST /ui); the backend decides whether a client may ask at all (the MCP token,
+// a value, read the text, reload the page. The listener of listener.js hands the request here (POST /ui); the backend decides whether a client may ask at all (the MCP token,
 // the "control" switch, developer mode).
 //
 // What is done is what a person at the screen does, and as they do it: a click is a mouse click on the centre of the element (so a disabled button, or a
@@ -7,7 +7,7 @@
 
 import { DevRequestError } from './listener.js';
 
-export const UI_ACTIONS = ['find', 'click', 'type', 'key', 'scroll', 'set_value', 'text'];
+export const UI_ACTIONS = ['find', 'click', 'type', 'key', 'scroll', 'set_value', 'text', 'reload'];
 const MAX_SELECTOR = 500;
 const MAX_TEXT = 2000;
 const MAX_VALUE = 2000;
@@ -133,14 +133,36 @@ export const scripts = {
 };
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+/** Loads the page again, from the files as they are now (not the cache), and resolves once it has loaded. */
+function reload(webContents, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const done = (error) => {
+      clearTimeout(timer);
+      webContents.removeListener('did-finish-load', loaded);
+      webContents.removeListener('did-fail-load', failed);
+      if (error) reject(error); else resolve();
+    };
+    const loaded = () => done();
+    const failed = (_e, code, description, _url, isMainFrame) => { if (isMainFrame !== false) done(new DevRequestError('RELOAD_FAILED', `the page did not load: ${description} (${code})`, 502)); };
+    const timer = setTimeout(() => done(new DevRequestError('RELOAD_FAILED', `the page did not finish loading within ${timeoutMs} ms`, 504)), timeoutMs);
+    webContents.on('did-finish-load', loaded);
+    webContents.on('did-fail-load', failed);
+    webContents.reloadIgnoringCache();
+  });
+}
 const fail = (result, code = 'NO_ELEMENT') => { if (result?.error) throw new DevRequestError(code, result.error, 404); return result; };
 
 /** Does one action on the page of `webContents`. Resolves what a client should hear back (JSON). `settleMs`: how long the page gets to react after an input. */
-export async function runUiAction(webContents, request, { settleMs = 250 } = {}) {
+export async function runUiAction(webContents, request, { settleMs = 250, loadTimeoutMs = 15000 } = {}) {
   const run = code => webContents.executeJavaScript(code);
   const input = (event) => webContents.sendInputEvent(event);
   const base = { selector: request.selector, text: request.text, index: request.index };
   switch (request.action) {
+    case 'reload':
+      await reload(webContents, loadTimeoutMs);
+      await sleep(settleMs * 4); // the page starts up after it has loaded: it asks the backend for what it shows
+      return { reloaded: true };
     case 'find':
       return fail(await run(scripts.find({ ...request })));
     case 'text':

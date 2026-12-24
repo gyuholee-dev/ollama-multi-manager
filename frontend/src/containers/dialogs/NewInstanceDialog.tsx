@@ -21,12 +21,13 @@ import { useSettingsStore } from '@/stores/settingsStore';
 
 const FALLBACK_PORT = 11435;
 
-function Slider({ label, shown, min, max, value, onChange }: { label: string; shown: string; min: number; max: number; value: number; onChange: (v: number) => void }) {
+function Slider({ label, hint, shown, min, max, value, onChange }: { label: string; hint: string; shown: string; min: number; max: number; value: number; onChange: (v: number) => void }) {
   return (
     <div className="fld fld--stack">
       <div className="fld__head"><label className="fld__label">{label}</label><span className="fld__value">{shown}</span></div>
       <input className="rg" type="range" min={min} max={max} step={1} value={value} style={{ '--p': `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
         onChange={(e) => onChange(+e.target.value)} />
+      <span className="fld__note sub">{hint}</span>
     </div>
   );
 }
@@ -114,35 +115,35 @@ function Form({ port: firstPort }: { port: number }) {
           <div className="fld"><label className="fld__label" htmlFor="n">{t('f.name')}</label><input id="n" className="fld__text" required placeholder="worker-4" value={name} onChange={(e) => setName(e.target.value)} /></div>
           <div className="fld"><label className="fld__label" htmlFor="p">{t('f.port')}</label><input id="p" className="fld__text" type="number" required placeholder="11438" value={port} onChange={(e) => setPort(e.target.value)} /></div>
           <Fold title={t('new.general')} hint={t('new.generalT')}>
-            <Slider label={t('f.ctx')} shown={fmtCtx(2048 * 2 ** (ctx - 1))} min={1} max={7} value={ctx} onChange={setCtx} />
-            <Slider label={t('f.keep')} shown={fmtKeep(KEEP[keep] ?? 5, t)} min={0} max={9} value={keep} onChange={setKeep} />
-            <Slider label={t('f.maxLoaded')} shown={fmtN(maxLoaded, t)} min={1} max={4} value={maxLoaded} onChange={setMaxLoaded} />
-            <Slider label={t('f.parallel')} shown={fmtN(parallel, t)} min={1} max={8} value={parallel} onChange={setParallel} />
+            <Slider label={t('f.ctx')} hint={t('h.ctx')} shown={fmtCtx(2048 * 2 ** (ctx - 1))} min={1} max={7} value={ctx} onChange={setCtx} />
+            <Slider label={t('f.keep')} hint={t('h.keep')} shown={fmtKeep(KEEP[keep] ?? 5, t)} min={0} max={9} value={keep} onChange={setKeep} />
+            <Slider label={t('f.maxLoaded')} hint={t('h.maxLoaded')} shown={fmtN(maxLoaded, t)} min={1} max={4} value={maxLoaded} onChange={setMaxLoaded} />
+            <Slider label={t('f.parallel')} hint={t('h.parallel')} shown={fmtN(parallel, t)} min={1} max={8} value={parallel} onChange={setParallel} />
           </Fold>
           <Fold title={t('new.advanced')} hint={t('new.advancedT')}>
-            <div className="fld"><label className="fld__label" htmlFor="gp">{t('f.device')}</label>
+            <div className="fld fld--note"><label className="fld__label" htmlFor="gp">{t('f.device')}</label>
               <span className="fld__select"><select id="gp" value={gpu} onChange={(e) => setGpu(e.target.value)}>
                 {['auto', 'cpu', ...devices.map((d) => String(d.index))].map((g) => <option key={g} value={g}>{gpuLabel(g === 'auto' || g === 'cpu' ? g : +g, devices, t, cpuName)}</option>)}
-              </select><span className="material-icons">expand_more</span></span></div>
-            <div className="fld"><label className="fld__label" htmlFor="kvq">{t('f.kvq')}</label>
+              </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.device')}</span></div>
+            <div className="fld fld--note"><label className="fld__label" htmlFor="kvq">{t('f.kvq')}</label>
               <span className="fld__select"><select id="kvq" value={kvq} onChange={(e) => setKvq(e.target.value as typeof kvq)}>
                 <option value="f16">{t('opt.f16')}</option><option value="q8_0">q8_0</option><option value="q4_0">q4_0</option>
-              </select><span className="material-icons">expand_more</span></span></div>
-            <div className="fld"><label className="fld__label" htmlFor="fa">{t('f.flash')}</label><input id="fa" className="sw" type="checkbox" role="switch" checked={flash} onChange={(e) => setFlash(e.target.checked)} /></div>
-            <div className="fld"><label className="fld__label" htmlFor="as">{t('f.auto')}</label><input id="as" className="sw" type="checkbox" role="switch" checked={auto} onChange={(e) => setAuto(e.target.checked)} /></div>
-            {auto && <div className="fld"><label className="fld__label" htmlFor="ist">{t('f.idle')}</label><input id="ist" className="fld__text" type="number" min={0} max={1440} value={idle} onChange={(e) => setIdle(e.target.value)} /></div>}
-            <div className="fld"><label className="fld__label" htmlFor="lan">{t('f.lan')}</label><input id="lan" className="sw" type="checkbox" role="switch" checked={lan} onChange={(e) => setLan(e.target.checked)} /></div>
-            <div className={saveReq ? 'fld fld--note' : 'fld'}>
+              </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.kvq')}</span></div>
+            <div className="fld fld--note"><label className="fld__label" htmlFor="fa">{t('f.flash')}</label><input id="fa" className="sw" type="checkbox" role="switch" checked={flash} onChange={(e) => setFlash(e.target.checked)} /><span className="fld__note sub">{t('h.flash')}</span></div>
+            <div className="fld fld--note"><label className="fld__label" htmlFor="as">{t('f.auto')}</label><input id="as" className="sw" type="checkbox" role="switch" checked={auto} onChange={(e) => setAuto(e.target.checked)} /><span className="fld__note sub">{t('h.auto')}</span></div>
+            {auto && <div className="fld fld--note"><label className="fld__label" htmlFor="ist">{t('f.idle')}</label><input id="ist" className="fld__text" type="number" min={0} max={1440} value={idle} onChange={(e) => setIdle(e.target.value)} /><span className="fld__note sub">{t('h.idle')}</span></div>}
+            <div className="fld fld--note"><label className="fld__label" htmlFor="lan">{t('f.lan')}</label><input id="lan" className="sw" type="checkbox" role="switch" checked={lan} onChange={(e) => setLan(e.target.checked)} /><span className="fld__note sub">{t('h.lan')}</span></div>
+            <div className="fld fld--note">
               <label className="fld__label" htmlFor="sr">{t('f.saveReq')}</label>
               <input id="sr" className="sw" type="checkbox" role="switch" checked={saveReq} onChange={(e) => setSaveReq(e.target.checked)} />
-              {saveReq && <span className="fld__note sub">{t('f.saveReqHint')}</span>}
+              <span className="fld__note sub">{t('f.saveReqHint')}</span>
             </div>
-            <div className="fld"><label className="fld__label" htmlFor="ak">{t('f.key')}</label>
+            <div className="fld fld--note"><label className="fld__label" htmlFor="ak">{t('f.key')}</label>
               <input id="ak" className="fld__text fld__text--grow" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={key} onChange={(e) => setKey(e.target.value)} />
               {key
                 ? <button type="button" className={keyDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.copy')} title={keyDone ? t('btn.copied') : t('btn.copy')} onClick={() => void copyKey()}><span className="material-icons">{keyDone ? 'check' : 'content_copy'}</span></button>
-                : <button type="button" className={keyDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.genKey')} title={t('btn.genKey')} onClick={() => void generateKey()}><span className="material-icons">{keyDone ? 'check' : 'autorenew'}</span></button>}
-            </div>
+                : <button type="button" className={keyDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.genKey')} data-tip={t('btn.genKey')} onClick={() => void generateKey()}><span className="material-icons">{keyDone ? 'check' : 'autorenew'}</span></button>}
+            <span className="fld__note sub">{t('h.key')}</span></div>
           </Fold>
         </div>
         <div className="box fgroup"><div className="fgroup__head"><h4 className="fgroup__title">{t('new.models')}</h4><p className="fgroup__note sub">{t('new.modelsHint')}</p></div>

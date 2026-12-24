@@ -44,7 +44,7 @@
   justify-content: space-between; // the label at the left end, the control at the right end (an input with a button after it goes in a .fld__group; one that fills the row is .fld__text--grow)
   min-height: var(--row-h);
 
-  &:not(&--stack):not(:last-child) {
+  &:not(:last-child) {
     border-bottom: 1px solid var(--row-line);
   }
 
@@ -150,7 +150,7 @@
   // the control sits below the label (a path and its button, an API key, a slider)
   &--stack {
     display: block;
-    padding: 10px 0 4px;
+    padding: 10px 0 8px;
     min-height: 0;
 
     .fld__label {
@@ -241,6 +241,12 @@
 
 // the first field of a folded card sits at its top edge, a stack has its own spacing
 .fold__card > .fld--stack:first-child {
+  padding-top: 0;
+}
+
+// and so does a row with a note: without its padding, and with the empty half of its 30px label pulled in
+.fold__card > .fld--note:first-child {
+  margin-top: calc(var(--row-trim) * -1 + (var(--row-h) - 1px - 30px) / 2);
   padding-top: 0;
 }
 

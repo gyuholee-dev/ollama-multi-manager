@@ -5,6 +5,7 @@ import { BarChart, LineChart, niceMax } from '@/components/charts/Charts';
 import { Collapse } from '@/components/common/Collapse';
 import { ClearButton, CopyButton } from '@/components/common/ListTools';
 import { Section } from '@/components/common/Section';
+import { Tip } from '@/components/common/Tip';
 import type { InstanceView } from '@/lib/derive';
 import { expAt, fmtUp, hms, memoryLabel } from '@/lib/format';
 import { gb } from '@/lib/units';
@@ -22,6 +23,8 @@ const short = (title: string): string => title.replace(/\s*[(（][^)）]*[)）]\
 interface Part {
   id: string;
   title: string;
+  /** What the part shows, in a tooltip beside its title. */
+  hint?: string;
   /** Buttons at the right of the part's title row. */
   tools?: ReactNode;
   boxed?: boolean;
@@ -72,7 +75,7 @@ function RequestRow({ iid, r }: { iid: number; r: RequestEntry }) {
         <td className="r">{r.outcome === 'cancelled' ? t('rq.cancelled') : r.status}</td>
         <td className="r">{r.duration.toFixed(1)} s</td><td className="r">{r.prompt_tokens ?? '-'} / {r.tokens ?? '-'}</td></tr>
       {open && (
-        <tr className="rqd"><td colSpan={5}>
+        <tr className="rqd"><td colSpan={5} data-copy-area="">
           {detail === null ? <div className="sub">…</div> : detail === 'failed' ? <div className="sub">{t('rq.noDetail')}</div> : (
             <>
               <div className="sub">{t('rq.model')}: <span className="val">{detail.model || '-'}</span> · {t('rq.client')}: <span className="val">{detail.client || '-'}</span>
@@ -188,20 +191,20 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
 
   // The parts of the monitor, grouped in four sections. The dialog shows each section as a box with folding parts; the window shows each as a
   // section like those of the main view: its header has the name, a button per part to switch it on or off, and the button that hides the section.
-  const sections: { id: SectionId; title: string; parts: Part[] }[] = [
+  const sections: { id: SectionId; title: string; hint: string; parts: Part[] }[] = [
     {
-      id: 'imModels', title: t('d.models'), parts: [
+      id: 'imModels', hint: t('h.secModels'), title: t('d.models'), parts: [
         {
-          id: 'loaded', title: t('d.loaded'), body: view.loaded.length ? view.loaded.map((x) => (
-            <div className="kv" key={x.name}><label>{x.name} · {x.gb.toFixed(1)} GB</label><span className="sub">{expAt(x.exp, view.keep, t)}</span></div>
+          id: 'loaded', hint: t('h.loaded'), title: t('d.loaded'), body: view.loaded.length ? view.loaded.map((x) => (
+            <div className="kv" key={x.name}><label data-copy-area="">{x.name} · {x.gb.toFixed(1)} GB</label><span className="sub">{expAt(x.exp, view.keep, t)}</span></div>
           )) : <div className="sub">{t('d.none')}</div>,
         },
         {
-          id: 'bymodel', title: t('rq.byModel'), body: p && Object.keys(p.models).length > 0 ? (
+          id: 'bymodel', hint: t('h.byModel'), title: t('rq.byModel'), body: p && Object.keys(p.models).length > 0 ? (
             <div className="rqw"><table className="rq"><tbody>
               <tr><th>{t('rq.model')}</th><th className="r">{t('rq.count')}</th><th className="r">{t('rq.speed')}</th><th className="r">{t('rq.avg')}</th></tr>
               {Object.entries(p.models).map(([name, x]) => (
-                <tr key={name}><td>{name}</td>
+                <tr key={name}><td data-copy-area="">{name}</td>
                   <td className="r">{x.requests}{x.errors > 0 && <> <span className="bad">({x.errors})</span></>}</td>
                   <td className="r">{x.tok_per_s != null ? `${Math.round(x.tok_per_s)} tok/s` : '-'}</td>
                   <td className="r">{x.latency_avg != null ? `${x.latency_avg.toFixed(1)} s` : '-'}</td></tr>
@@ -212,9 +215,9 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
       ],
     },
     {
-      id: 'imState', title: t('f.state'), parts: [
+      id: 'imState', hint: t('h.secState'), title: t('f.state'), parts: [
         {
-          id: 'now', title: t('im.now'), body: (
+          id: 'now', hint: t('h.now'), title: t('im.now'), body: (
             <>
               <div className="sc">
                 <Cell label={t('c.reqs')} value={p ? p.processing : '-'} unit={p ? ` ${t('u.case')}` : undefined} />
@@ -233,7 +236,7 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
           ),
         },
         {
-          id: 'hour', title: t('im.hour'), body: (
+          id: 'hour', hint: t('h.hour'), title: t('im.hour'), body: (
             <>
               <div className="sc" style={{ marginBottom: 12 }}>
                 <Cell label={t('im.total')} value={<>{total} / <span style={errors ? { color: 'var(--err)' } : undefined}>{errors}</span></>} unit={` ${t('u.case')}`} />
@@ -251,36 +254,36 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
       ],
     },
     {
-      id: 'imRes', title: t('d.res'), parts: [
+      id: 'imRes', hint: t('h.secRes'), title: t('d.res'), parts: [
         {
-          id: 'cpu', title: 'CPU', body: live ? <LineChart title="CPU" value={last ? `${last.cpu.toFixed(1)} %` : undefined} points={slots.map((x) => x?.cpu ?? null)} max={100}
+          id: 'cpu', hint: t('h.cpu'), title: 'CPU', body: live ? <LineChart title="CPU" value={last ? `${last.cpu.toFixed(1)} %` : undefined} points={slots.map((x) => x?.cpu ?? null)} max={100}
             left={liveLeft} right={liveRight} format={(v) => `${Math.round(v)} %`} /> : collecting,
         },
         {
-          id: 'mem', title: t('c.mem'), body: live ? <LineChart title={t('c.mem')} value={last ? `${last.rss.toFixed(1)} GB` : undefined} points={slots.map((x) => x?.rss ?? null)} max={memTotal}
+          id: 'mem', hint: t('h.mem'), title: t('c.mem'), body: live ? <LineChart title={t('c.mem')} value={last ? `${last.rss.toFixed(1)} GB` : undefined} points={slots.map((x) => x?.rss ?? null)} max={memTotal}
             left={liveLeft} right={liveRight} format={(v) => `${v.toFixed(1)} GB`} /> : collecting,
         },
         ...(!memReadable ? [{
-          id: 'vram', title: memName, body: (
+          id: 'vram', hint: t('h.gpuMem'), title: memName, body: (
             <div className="chart off"><div className="chh"><span className="sub">{memName}</span><span className="val">-</span></div><div className="plot" /><div className="sub off-note">{t('mon.unsupported')}</div></div>
           ),
         }] : []),
         ...(memReadable && hasVram ? [{
-          id: 'vram', title: memName, body: (
+          id: 'vram', hint: t('h.gpuMem'), title: memName, body: (
             <LineChart title={memName} value={last?.vram != null ? `${last.vram.toFixed(1)} GB${m?.vram_source === 'estimated' ? ' ~' : ''}` : undefined}
               points={slots.map((x) => x?.vram ?? null)} max={vramTotal || undefined} left={liveLeft} right={liveRight} floor={1} format={(v) => `${v.toFixed(1)} GB`} />
           ),
         }] : []),
         {
-          id: 'conc', title: t('im.conc'), body: live ? <LineChart title={t('im.conc')} value={last ? `${last.processing} + ${last.queued}` : undefined}
+          id: 'conc', hint: t('h.conc'), title: t('im.conc'), body: live ? <LineChart title={t('im.conc')} value={last ? `${last.processing} + ${last.queued}` : undefined}
             points={slots.map((x) => (x ? x.processing + x.queued : null))} max={view.parallel} left={liveLeft} right={liveRight} floor={1} format={(v) => v.toFixed(1)} /> : collecting,
         },
       ],
     },
     {
-      id: 'imLog', title: t('im.history'), parts: [
+      id: 'imLog', hint: t('h.secHistory'), title: t('im.history'), parts: [
         {
-          id: 'recent', title: t('rq.recent'), boxed: true,
+          id: 'recent', hint: t('h.recent'), title: t('rq.recent'), boxed: true,
           tools: <><CopyButton text={requestsText} disabled={!requests.length} /><ClearButton onClear={() => clearRequests(id, Math.max(...recent.map((r) => r.ts)))} disabled={!requests.length} /></>,
           body: requests.length ? (
             <div className="rqw rqw--recent"><table className="rq"><tbody>
@@ -290,7 +293,7 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
           ) : <div className="sub">{t('rq.none')}</div>,
         },
         {
-          id: 'ilog', title: t('im.log'), boxed: true, body: <InstanceLog mine={mine} />,
+          id: 'ilog', hint: t('h.ilog'), title: t('im.log'), boxed: true, body: <InstanceLog mine={mine} />,
           tools: <><CopyButton text={logText} disabled={!mine.length} /><ClearButton onClear={() => clearLog(view.name)} disabled={!mine.length} /></>,
         },
       ],
@@ -298,10 +301,10 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
   ];
 
   // the dialog's parts fold; the window's do not: a title, then what it shows (in a box of its own where `boxed`)
-  const part = (x: Part) => <Collapse key={x.id} id={x.id} title={x.title} tools={x.tools}>{x.body}</Collapse>;
+  const part = (x: Part) => <Collapse key={x.id} id={x.id} title={x.title} tools={x.tools} hint={x.hint}>{x.body}</Collapse>;
   const plainPart = (x: Part) => (
     <div className="mpart" key={x.id}>
-      <div className="mpart__title"><span>{x.title}</span>{x.tools && <span className="mpart__tools">{x.tools}</span>}</div>
+      <div className="mpart__title"><span>{x.hint ? <Tip text={x.hint} focusable>{x.title}</Tip> : x.title}</span>{x.tools && <span className="mpart__tools">{x.tools}</span>}</div>
       {x.boxed ? <div className="card">{x.body}</div> : x.body}
     </div>
   );
@@ -310,7 +313,7 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
     return (
       <div id="dt">
         {sections.map((sec) => (
-          <div className="box fgroup" key={sec.id}><div className="fgroup__head"><h4 className="fgroup__title">{sec.title}</h4></div>{sec.parts.map(part)}</div>
+          <div className="box fgroup" key={sec.id}><div className="fgroup__head"><h4 className="fgroup__title"><Tip text={sec.hint} focusable>{sec.title}</Tip></h4></div>{sec.parts.map(part)}</div>
         ))}
       </div>
     );
@@ -325,7 +328,7 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
           </div>
         );
         return (
-          <Section key={sec.id} id={sec.id} title={sec.title} tabs={tabs}>
+          <Section key={sec.id} id={sec.id} title={sec.title} hint={sec.hint} tabs={tabs}>
             {on.length > 0 && <div className="box fgroup">{on.map(plainPart)}</div>}
           </Section>
         );

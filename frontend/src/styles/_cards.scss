@@ -86,6 +86,11 @@
   &.ext {
     border-style: dashed;
   }
+
+  // the buttons stand a little apart from what the card tells
+  > .btns {
+    margin-top: 10px;
+  }
 }
 
 .mc {

@@ -89,8 +89,8 @@ class LoginLimiter:
 
 
 _TEXT = {
-    "ko": {"title": "웹 관리 로그인", "label": "패스워드", "button": "로그인", "bad": "패스워드가 맞지 않습니다.",
-           "locked": "실패가 너무 많습니다. 잠시 후 다시 시도하세요."},
+    "ko": {"title": "웹 관리 로그인", "label": "비밀번호", "button": "로그인", "bad": "비밀번호가 맞지 않습니다.",
+           "locked": "로그인에 여러 번 실패했습니다. 잠시 후 다시 시도하세요."},
     "en": {"title": "Web admin sign-in", "label": "Password", "button": "Sign in", "bad": "Wrong password.",
            "locked": "Too many failures. Try again in a moment."},
 }

@@ -44,8 +44,8 @@ export function MonitorPanel({ id }: { id: number }) {
 
   const buttons = (
     <>
-      {!full && <button type="button" className="inline" aria-label={t('im.side')} title={t('im.side')} onClick={() => useUiStore.getState().setPanelSide(side === 'left' ? 'right' : 'left')}><Icon name="swap_horiz" /></button>}
-      {!full && <button type="button" className="inline" aria-label={t('im.detach')} title={t('im.detach')} onClick={() => detachMonitor(id)}><Icon name="open_in_new" /></button>}
+      {!full && <button type="button" className="inline" aria-label={t('im.side')} data-tip={t('im.side')} onClick={() => useUiStore.getState().setPanelSide(side === 'left' ? 'right' : 'left')}><Icon name="swap_horiz" /></button>}
+      {!full && <button type="button" className="inline" aria-label={t('im.detach')} data-tip={t('im.detach')} onClick={() => detachMonitor(id)}><Icon name="open_in_new" /></button>}
       <button type="button" className="inline" aria-label={t('btn.close')} title={t('btn.close')} onClick={closePanel}><Icon name="close" /></button>
     </>
   );

@@ -54,6 +54,7 @@ html:is([data-platform=win], [data-platform=linux]) body {
   --header-h: 44px;
   --row-h: 37px;
   --row-line: color-mix(in srgb,var(--line) 75%,transparent);
+  --chart-move: .5s ease;
   --row-trim: 9px;
   --fill-hover: light-dark(var(--ghost-hover),var(--card));
 }
@@ -96,6 +97,16 @@ body {
   font: 0.875rem system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable],
+[data-copy-area] {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 #root {
@@ -467,6 +478,21 @@ dialog .box .card,
   background: light-dark(color-mix(in srgb, var(--accent) 89%, #000), color-mix(in srgb, var(--accent) 37%, #000));
 }
 
+.tipbox {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: min(320px, 100vw - 16px);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
 section {
   margin-bottom: 16px;
 }
@@ -606,7 +632,7 @@ section.off .body > div {
 .bar i {
   height: 100%;
 }
-.bar i + i {
+.bar i.gapped {
   margin-left: 1px;
 }
 .bar .mk {
@@ -737,6 +763,9 @@ section.off .body > div {
 }
 .card.ext {
   border-style: dashed;
+}
+.card > .btns {
+  margin-top: 10px;
 }
 
 .mc {
@@ -1008,6 +1037,18 @@ section.off .body > div {
 
 .ml {
   text-align: right;
+}
+
+.fld.fld--list {
+  align-items: flex-start;
+}
+.fld.fld--list .fld__label {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--row-h) - 1px);
+}
+.fld.fld--list .ml {
+  padding: var(--row-trim) 0;
 }
 
 .lm + .lm {
@@ -1354,7 +1395,7 @@ dialog:not(#pop) .dbody,
   justify-content: space-between;
   min-height: var(--row-h);
 }
-.fld:not(.fld--stack):not(:last-child) {
+.fld:not(:last-child) {
   border-bottom: 1px solid var(--row-line);
 }
 .fld__group {
@@ -1438,7 +1479,7 @@ dialog:not(#pop) .dbody,
 }
 .fld--stack {
   display: block;
-  padding: 10px 0 4px;
+  padding: 10px 0 8px;
   min-height: 0;
 }
 .fld--stack .fld__label {
@@ -1505,6 +1546,11 @@ dialog:not(#pop) .dbody,
 }
 
 .fold__card > .fld--stack:first-child {
+  padding-top: 0;
+}
+
+.fold__card > .fld--note:first-child {
+  margin-top: calc(var(--row-trim) * -1 + (var(--row-h) - 1px - 30px) / 2);
   padding-top: 0;
 }
 
@@ -2198,6 +2244,30 @@ dialog:not(#pop) > .dh > .btns {
   margin-bottom: 10px;
 }
 
+.chart path {
+  transition: d var(--chart-move);
+}
+.chart rect {
+  transition: y var(--chart-move), height var(--chart-move);
+}
+.chart .av {
+  transition: transform var(--chart-move);
+}
+.chart .ymax {
+  transition: top var(--chart-move);
+}
+
+.bar i,
+.bar .mk,
+.mrow__bar i {
+  transition: width var(--chart-move), left var(--chart-move), margin var(--chart-move);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --chart-move: 0s;
+  }
+}
 html[data-titlebar=custom] header {
   -webkit-app-region: drag;
   user-select: none;

@@ -35,6 +35,18 @@ body {
   font: .875rem system-ui,sans-serif;
   background: var(--bg);
   color: var(--text);
+  -webkit-user-select: none; // (Safari: the web screen)
+  user-select: none;
+}
+
+// Text can be selected only where there is something to copy: what is typed into, and what the page marks with data-copy-area
+// (logs, model names, addresses, keys, messages). The shell's "Copy" menu goes by the same mark (electron/main.js).
+input,
+textarea,
+[contenteditable],
+[data-copy-area] {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 // React mounts into #root; its children (header, main, footer) are laid out as direct children of body

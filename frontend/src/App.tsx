@@ -9,6 +9,7 @@ import { Header } from '@/containers/Header';
 import { MonitorPanel } from '@/containers/MonitorPanel';
 import { MonitorWindow } from '@/containers/MonitorWindow';
 import { PageHost } from '@/containers/PageHost';
+import { TipHost } from '@/components/common/TipHost';
 import { Logs } from '@/containers/Logs';
 import { Monitor } from '@/containers/Monitor';
 import { ServerInstances } from '@/containers/ServerInstances';
@@ -48,6 +49,7 @@ export default function App({ monitor }: { monitor?: number }) {
       <>
         <main className="mwm"><MonitorWindow id={monitor} /></main>
         <DialogHost />
+        <TipHost />
       </>
     );
   }
@@ -75,6 +77,7 @@ export default function App({ monitor }: { monitor?: number }) {
       </div>
       <Footer />
       <DialogHost />
+      <TipHost />
     </>
   );
 }

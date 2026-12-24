@@ -18,7 +18,12 @@ import { isGuest, useMonitorStore } from '@/stores/monitorStore';
 import { useModelStore } from '@/stores/modelStore';
 import { useSettingsStore } from '@/stores/settingsStore';
 
-const Row = ({ k, children }: { k: string; children: ReactNode }) => <div className="kv"><label>{k}</label><span>{children}</span></div>;
+/** One read-only item, drawn like a field of the form (so the items are parted by the same hairline as in the edit mode). The descriptions are in the edit mode only. `list`: the value is several lines. */
+const Row = ({ k, list, copy, children }: { k: string; list?: boolean; copy?: boolean; children: ReactNode }) => (
+  <div className={list ? 'fld fld--list' : 'fld'}>
+    <label className="fld__label">{k}</label><span data-copy-area={copy ? '' : undefined}>{children}</span>
+  </div>
+);
 
 const Models = ({ items, empty }: { items: { key: string; text: string }[]; empty: string }) => (
   <div className="ml">
@@ -129,53 +134,53 @@ function Details({ view: i }: { view: InstanceView }) {
   const on = (v: boolean) => t(v ? 'c.on' : 'c.off');
   const addr = i.listen === 'lan' ? `http://${lanIp ?? '?'}:${i.port}` : `http://127.0.0.1:${i.port}`;
 
-  const text = (id: string, label: string, k: 'name' | 'port' | 'ctx' | 'keep' | 'maxLoaded' | 'parallel' | 'idle', type: 'text' | 'number' = 'number') => (
-    <div className="fld"><label className="fld__label" htmlFor={id}>{label}</label>
-      <input id={id} className="fld__text" type={type} value={draft?.[k] ?? ''} onChange={(e) => set(k, e.target.value)} /></div>
+  const text = (id: string, label: string, k: 'name' | 'port' | 'ctx' | 'keep' | 'maxLoaded' | 'parallel' | 'idle', type: 'text' | 'number' = 'number', hint?: string) => (
+    <div className={hint ? 'fld fld--note' : 'fld'}><label className="fld__label" htmlFor={id}>{label}</label>
+      <input id={id} className="fld__text" type={type} value={draft?.[k] ?? ''} onChange={(e) => set(k, e.target.value)} />{hint && <span className="fld__note sub">{hint}</span>}</div>
   );
-  const note = (msg: string) => <p className="fld__note sub" style={{ margin: '0 0 8px' }}>{msg}</p>;
-  const sw = (id: string, label: string, k: 'flash' | 'auto' | 'lan' | 'saveReq') => (
-    <div className="fld"><label className="fld__label" htmlFor={id}>{label}</label>
-      <input id={id} className="sw" type="checkbox" role="switch" checked={draft?.[k] ?? false} onChange={(e) => set(k, e.target.checked)} /></div>
+  const sw = (id: string, label: string, k: 'flash' | 'auto' | 'lan' | 'saveReq', hint: string) => (
+    <div className="fld fld--note"><label className="fld__label" htmlFor={id}>{label}</label>
+      <input id={id} className="sw" type="checkbox" role="switch" checked={draft?.[k] ?? false} onChange={(e) => set(k, e.target.checked)} />
+      <span className="fld__note sub">{hint}</span></div>
   );
 
   const body = draft ? (
     <>
       <Group title={t('det.g.basic')}>
-        {text('e-name', t('f.name'), 'name', 'text')}{draft.name.trim() !== i.name && note(t('det.nameNote'))}
-        {text('e-port', t('f.port'), 'port')}{+draft.port !== i.port && note(t('det.portNote'))}
+        {text('e-name', t('f.name'), 'name', 'text', draft.name.trim() !== i.name ? t('det.nameNote') : undefined)}
+        {text('e-port', t('f.port'), 'port', 'number', +draft.port !== i.port ? t('det.portNote') : undefined)}
       </Group>
       <Group title={t('det.g.access')}>
-        <Row k={t('d.addr')}>{addr}</Row>
-        {sw('e-lan', t('f.lan'), 'lan')}
-        <div className="fld"><label className="fld__label" htmlFor="e-key">{t('f.key')}</label>
+        <Row k={t('d.addr')} copy>{addr}</Row>
+        {sw('e-lan', t('f.lan'), 'lan', t('h.lan'))}
+        <div className="fld fld--note"><label className="fld__label" htmlFor="e-key">{t('f.key')}</label>
           <input id="e-key" className="fld__text fld__text--grow" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={draft.key} onChange={(e) => set('key', e.target.value)} />
-          <button type="button" className="inline" aria-label={t('btn.genKey')} title={t('btn.genKey')} onClick={() => set('key', randomKey())}><span className="material-icons">autorenew</span></button></div>
-        {sw('e-auto', t('f.auto'), 'auto')}
-        {draft.auto && text('e-idle', t('f.idle'), 'idle')}
+          <button type="button" className="inline" aria-label={t('btn.genKey')} data-tip={t('btn.genKey')} onClick={() => set('key', randomKey())}><span className="material-icons">autorenew</span></button><span className="fld__note sub">{t('h.key')}</span></div>
+        {sw('e-auto', t('f.auto'), 'auto', t('h.auto'))}
+        {draft.auto && text('e-idle', t('f.idle'), 'idle', 'number', t('h.idle'))}
       </Group>
       <Group title={t('det.g.perf')}>
-        <div className="fld"><label className="fld__label" htmlFor="e-gpu">{t('f.device')}</label>
+        <div className="fld fld--note"><label className="fld__label" htmlFor="e-gpu">{t('f.device')}</label>
           <span className="fld__select"><select id="e-gpu" value={draft.gpu} onChange={(e) => set('gpu', e.target.value)}>
             {['auto', 'cpu', ...devices.map((d) => String(d.index))].map((g) => <option key={g} value={g}>{gpuLabel(g === 'auto' || g === 'cpu' ? g : +g, devices, t, cpuName)}</option>)}
-          </select><span className="material-icons">expand_more</span></span></div>
-        {text('e-ctx', t('f.ctx'), 'ctx')}
-        {text('e-keep', t('f.keep'), 'keep')}
-        {text('e-max', t('f.maxLoaded'), 'maxLoaded')}
-        {text('e-par', t('f.parallel'), 'parallel')}
-        <div className="fld"><label className="fld__label" htmlFor="e-kvq">{t('f.kvq')}</label>
+          </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.device')}</span></div>
+        {text('e-ctx', t('f.ctx'), 'ctx', 'number', t('h.ctx'))}
+        {text('e-keep', t('f.keep'), 'keep', 'number', `${t('h.keep')} ${t('h.keepEdit')}`)}
+        {text('e-max', t('f.maxLoaded'), 'maxLoaded', 'number', t('h.maxLoaded'))}
+        {text('e-par', t('f.parallel'), 'parallel', 'number', t('h.parallel'))}
+        <div className="fld fld--note"><label className="fld__label" htmlFor="e-kvq">{t('f.kvq')}</label>
           <span className="fld__select"><select id="e-kvq" value={draft.kvq} onChange={(e) => set('kvq', e.target.value as Draft['kvq'])}>
             <option value="f16">{t('opt.f16')}</option><option value="q8_0">q8_0</option><option value="q4_0">q4_0</option>
-          </select><span className="material-icons">expand_more</span></span></div>
-        {sw('e-flash', t('f.flash'), 'flash')}
+          </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.kvq')}</span></div>
+        {sw('e-flash', t('f.flash'), 'flash', t('h.flash'))}
       </Group>
       <Group title={t('det.g.models')}>
-        <div className="fld"><label className="fld__label" htmlFor="e-path">{t('f.modelsPath')}</label>
-          <input id="e-path" className="fld__text fld__text--grow" spellCheck={false} placeholder={t('f.modelsPathPh')} value={draft.modelsPath} onChange={(e) => set('modelsPath', e.target.value)} /></div>
+        <div className="fld fld--note"><label className="fld__label" htmlFor="e-path">{t('f.modelsPath')}</label>
+          <input id="e-path" className="fld__text fld__text--grow" spellCheck={false} placeholder={t('f.modelsPathPh')} value={draft.modelsPath} onChange={(e) => set('modelsPath', e.target.value)} /><span className="fld__note sub">{t('h.modelsPath')}</span></div>
         <p className="fgroup__note sub">{t('new.modelsHint')}</p>
         <ModelPicker value={draft.allowed} onChange={(v) => set('allowed', v)} />
       </Group>
-      <Group title={t('det.g.log')}>{sw('e-save', t('f.saveReq'), 'saveReq')}</Group>
+      <Group title={t('det.g.log')}>{sw('e-save', t('f.saveReq'), 'saveReq', t('f.saveReqHint'))}</Group>
       <p className="sub">{t('det.afterSave')}</p>
     </>
   ) : (
@@ -185,9 +190,9 @@ function Details({ view: i }: { view: InstanceView }) {
         <Row k={t('f.port')}>{i.port}</Row>
       </Group>
       <Group title={t('det.g.access')}>
-        <Row k={t('d.addr')}>{addr}</Row>
+        <Row k={t('d.addr')} copy>{addr}</Row>
         <Row k={t('f.lan')}>{on(i.listen === 'lan')}</Row>
-        <Row k={t('f.key')}>{i.key ? i.key : on(false)}</Row>
+        <Row k={t('f.key')} copy>{i.key ? i.key : on(false)}</Row>
         <Row k={t('f.auto')}>{i.auto ? (i.idle ? t('auto.idle', { n: i.idle }) : t('c.on')) : t('c.off')}</Row>
       </Group>
       <Group title={t('det.g.perf')}>
@@ -200,10 +205,10 @@ function Details({ view: i }: { view: InstanceView }) {
         <Row k={t('f.flash')}>{on(i.flash)}</Row>
       </Group>
       <Group title={t('det.g.models')}>
-        <Row k={t('f.modelsPath')}>{i.modelsPath ?? '-'}</Row>
-        <div className="kv"><label>{t('d.allowed')}</label><Models empty={t('d.allowedAll')} items={allowedItems} /></div>
-        <div className="kv"><label>{t('d.loaded')}</label><Models empty={t('d.none')} items={i.loaded.map((x) => ({ key: x.name, text: `${x.name} · ${x.gb.toFixed(1)} GB` }))} /></div>
-        {running && <div className="kv"><label>{t('d.avail')}</label><Models empty={t('d.none')} items={avail.map((x) => ({ key: x.name, text: `${x.name} · ${sizeText(x.size)}` }))} /></div>}
+        <Row k={t('f.modelsPath')} copy>{i.modelsPath ?? '-'}</Row>
+        <Row k={t('d.allowed')} list copy><Models empty={t('d.allowedAll')} items={allowedItems} /></Row>
+        <Row k={t('d.loaded')} list copy><Models empty={t('d.none')} items={i.loaded.map((x) => ({ key: x.name, text: `${x.name} · ${x.gb.toFixed(1)} GB` }))} /></Row>
+        {running && <Row k={t('d.avail')} list copy><Models empty={t('d.none')} items={avail.map((x) => ({ key: x.name, text: `${x.name} · ${sizeText(x.size)}` }))} /></Row>}
       </Group>
       <Group title={t('det.g.log')}><Row k={t('f.saveReq')}>{on(i.saveRequests)}</Row></Group>
     </>

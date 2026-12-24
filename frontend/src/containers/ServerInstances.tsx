@@ -20,7 +20,7 @@ function LoadedList({ loaded, keep }: { loaded: LoadedView[]; keep: number }) {
     <>
       {loaded.map((x) => (
         <div className="model" key={x.name} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-          <span title={x.name}>{x.name}</span><span className="sub">{expAt(x.exp, keep, t)}</span>
+          <span title={x.name} data-copy-area="">{x.name}</span><span className="sub">{expAt(x.exp, keep, t)}</span>
         </div>
       ))}
     </>

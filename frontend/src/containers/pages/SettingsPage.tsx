@@ -142,7 +142,7 @@ export function SettingsPage() {
               onChange={(e) => setToken(e.target.value)} onBlur={() => void saveToken()} onKeyDown={(e) => { if (e.key === 'Enter') void saveToken(); }} />
             {token
               ? <button type="button" className={tokenDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.copy')} title={tokenDone ? t('btn.copied') : t('btn.copy')} onClick={() => void copyToken()}><span className="material-icons">{tokenDone ? 'check' : 'content_copy'}</span></button>
-              : <button type="button" className={tokenDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.genKey')} title={t('btn.genKey')} onClick={() => void generateToken()}><span className="material-icons">{tokenDone ? 'check' : 'autorenew'}</span></button>}
+              : <button type="button" className={tokenDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.genKey')} data-tip={t('btn.genKey')} onClick={() => void generateToken()}><span className="material-icons">{tokenDone ? 'check' : 'autorenew'}</span></button>}
             <span className="fld__note sub">{t('set.mxTokenHint')}</span></div>
           <div className="fld"><label className="fld__label" htmlFor={address ? 'maddr' : undefined}>{t('set.extAddr')}</label>
             {address ? (
@@ -165,7 +165,7 @@ export function SettingsPage() {
               onChange={(e) => setMcpToken(e.target.value)} onBlur={() => void saveMcpToken()} onKeyDown={(e) => { if (e.key === 'Enter') void saveMcpToken(); }} />
             {mcpToken
               ? <button type="button" className={mcpDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.copy')} title={mcpDone ? t('btn.copied') : t('btn.copy')} onClick={() => void (copyText(mcpToken).then((ok) => { if (ok) flashMcp(); }))}><span className="material-icons">{mcpDone ? 'check' : 'content_copy'}</span></button>
-              : <button type="button" className={mcpDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.genKey')} title={t('btn.genKey')} onClick={() => void generateMcpToken()}><span className="material-icons">{mcpDone ? 'check' : 'autorenew'}</span></button>}
+              : <button type="button" className={mcpDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.genKey')} data-tip={t('btn.genKey')} onClick={() => void generateMcpToken()}><span className="material-icons">{mcpDone ? 'check' : 'autorenew'}</span></button>}
             <span className="fld__note sub">{t('set.mcpTokenHint')}</span></div>
           <div className="fld"><label className="fld__label" htmlFor={mcpAddress ? 'mcpaddr' : undefined}>{t('set.mcpAddr')}</label>
             {mcpAddress ? (
@@ -201,7 +201,7 @@ export function SettingsPage() {
         <Box title={t('set.update')}>
           <div className="fld fld--btn">
             <label className="fld__label">{t('set.ver', { v: `v${version}` })}</label>
-            <button type="button" className="inline" aria-label={t('set.check')} title={t('set.check')} disabled><span className="material-icons">sync</span></button>{/* not wired yet */}
+            <button type="button" className="inline" aria-label={t('set.check')} data-tip={t('set.check')} disabled><span className="material-icons">sync</span></button>{/* not wired yet */}
           </div>
         </Box>
       </div>

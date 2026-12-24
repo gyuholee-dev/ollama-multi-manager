@@ -30,6 +30,7 @@
   --header-h: 44px; // the height of the page header's row and of the title row of a dialog or page (the desktop shell sets it too: electron/main.js)
   --row-h: 37px;
   --row-line: color-mix(in srgb,var(--line) 75%,transparent);
+  --chart-move: .5s ease; // how a graph moves to a new reading (shorter than the fastest update, 1s)
   --row-trim: 9px; // the empty half of a row: its height minus a line of text, halved
   --fill-hover: light-dark(var(--ghost-hover),var(--card)); // a fill under the pointer on a form's surface (set again by .card)
 

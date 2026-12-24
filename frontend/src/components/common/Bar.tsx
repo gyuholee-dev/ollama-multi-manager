@@ -6,14 +6,15 @@
 export type Segment = [name: string, percent: number, color: string, label: string, kind?: 'gap' | 'mark'];
 
 /**
- * A horizontal bar made of coloured parts. A part of zero width is left out (its gap would show as a notch).
+ * A horizontal bar made of coloured parts. A part of zero width stays in the bar, without a gap of its own, so that it can grow from there and shrink back to it.
  * `off` draws the bar disabled: there is nothing to show (the reading is not supported).
  * `marker` draws a thin line at that percent of the bar (a limit).
  */
 export function Bar({ segments, off, marker }: { segments: Segment[]; off?: boolean; marker?: number }) {
+  const parts = segments.filter((s) => s[4] !== 'mark');
   return (
     <div className={off ? 'bar off' : 'bar'}>
-      {segments.filter((s) => s[1] > 0 && s[4] !== 'mark').map((s, n) => <i key={`${n}-${s[0]}`} title={s[0]} style={{ width: `${s[1]}%`, background: s[2] }} />)}
+      {parts.map((s, n) => <i key={s[0]} className={s[1] > 0 && parts.slice(0, n).some((p) => p[1] > 0) ? 'gapped' : undefined} title={s[0]} style={{ width: `${s[1]}%`, background: s[2] }} />)}
       {marker != null && marker > 0 && marker < 100 && <u className="mk" style={{ left: `${marker}%` }} />}
     </div>
   );

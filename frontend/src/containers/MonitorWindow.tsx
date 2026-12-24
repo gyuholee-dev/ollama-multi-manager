@@ -30,7 +30,7 @@ export function MonitorWindow({ id }: { id: number }) {
 
   // "Merge": back into the panel of the main window
   const merge = canMergeMonitor()
-    ? <button type="button" className="inline" aria-label={t('im.merge')} title={t('im.merge')} onClick={() => mergeMonitor(id)}><Icon name="vertical_split" /></button>
+    ? <button type="button" className="inline" aria-label={t('im.merge')} data-tip={t('im.merge')} onClick={() => mergeMonitor(id)}><Icon name="vertical_split" /></button>
     : null;
   return <MonitorFrame id={id} view={view} ready={ready} removed={t('im.removed')} buttons={merge} />;
 }

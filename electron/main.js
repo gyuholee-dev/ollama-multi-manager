@@ -39,7 +39,7 @@ else if (logsGone.length) log.debug(`Deleted ${logsGone.length} log files older 
 const MOCKUP = /^(1|true|yes|on)$/i.test(process.env.OMM_MOCKUP || '');
 const MENU_LABEL = {
   ko: { copy: '복사', reload: '새로고침', freeze: '화면 갱신 중지', resume: '화면 갱신 재개', inspect: '검사', captureMenu: 'CDP Screenshot', shot: '화면 캡처', fullShot: '전체 캡처', elementShot: '요소 캡처',
-         pickNote: '캡처할 요소를 클릭하세요 (Esc: 취소)', savedNote: '캡처 저장됨', takenNote: '캡처됨 (MCP)', canceledNote: '캡처 취소됨', failedNote: '캡처 실패' },
+         pickNote: '캡처할 요소를 클릭하세요. 취소하려면 Esc를 누르세요.', savedNote: '캡처를 저장했습니다', takenNote: 'MCP 요청으로 캡처했습니다', canceledNote: '캡처를 취소했습니다', failedNote: '캡처하지 못했습니다' },
   en: { copy: 'Copy', reload: 'Reload', freeze: 'Pause updates', resume: 'Resume updates', inspect: 'Inspect', captureMenu: 'CDP Screenshot', shot: 'Screen capture', fullShot: 'Full capture', elementShot: 'Element capture',
          pickNote: 'Click the element to capture (Esc cancels)', savedNote: 'Capture saved', takenNote: 'Captured (MCP)', canceledNote: 'Capture canceled', failedNote: 'Capture failed' },
 };

@@ -18,13 +18,13 @@ export function Header() {
       {isGuestPage && <span className="badge" id="gst">{t('guest.badge')}</span>}
       {!guest && (
         <div className="btns">
-          <button className={active === 'new' ? 'on' : undefined} onClick={() => open({ kind: 'new' })} aria-label={t('hdr.new')} title={t('hdr.new')}>
+          <button className={active === 'new' ? 'on' : undefined} onClick={() => open({ kind: 'new' })} aria-label={t('hdr.new')} data-tip={t('hdr.new')} data-tip-collapsed>
             <i className="material-icons">add</i><span>{t('hdr.new')}</span>
           </button>
-          <button className={page === 'models' ? 'on' : undefined} onClick={() => toggle('models')} aria-label={t('hdr.models')} title={t('hdr.models')}>
+          <button className={page === 'models' ? 'on' : undefined} onClick={() => toggle('models')} aria-label={t('hdr.models')} data-tip={t('hdr.models')} data-tip-collapsed>
             <i className="material-icons">storage</i><span>{t('hdr.models')}</span>
           </button>
-          <button className={page === 'settings' ? 'on' : undefined} onClick={() => toggle('settings')} aria-label={t('hdr.settings')} title={t('hdr.settings')}>
+          <button className={page === 'settings' ? 'on' : undefined} onClick={() => toggle('settings')} aria-label={t('hdr.settings')} data-tip={t('hdr.settings')} data-tip-collapsed>
             <i className="material-icons">settings</i><span>{t('hdr.settings')}</span>
           </button>
         </div>

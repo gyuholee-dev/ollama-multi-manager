@@ -159,3 +159,34 @@ dialog:not(#pop) > .dh {
     margin-bottom: 10px;
   }
 }
+
+// graphs move to their new readings instead of jumping (charts/Charts.tsx, common/Bar.tsx, the download bar)
+.chart {
+  path {
+    transition: d var(--chart-move); // (a browser without it just redraws)
+  }
+
+  rect {
+    transition: y var(--chart-move),height var(--chart-move);
+  }
+
+  .av {
+    transition: transform var(--chart-move);
+  }
+
+  .ymax {
+    transition: top var(--chart-move);
+  }
+}
+
+.bar i,
+.bar .mk,
+.mrow__bar i {
+  transition: width var(--chart-move),left var(--chart-move),margin var(--chart-move);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --chart-move: 0s;
+  }
+}

@@ -22,5 +22,5 @@ export function CopyButton({ text, disabled }: { text: () => string; disabled?: 
 /** Empties what a list shows (the stored record stays: see the stores). */
 export function ClearButton({ onClear, disabled }: { onClear: () => void; disabled?: boolean }) {
   const t = useT();
-  return <button type="button" className="ibtn" title={t('btn.clear')} aria-label={t('btn.clear')} disabled={disabled} onClick={onClear}><Icon name="delete_sweep" /></button>;
+  return <button type="button" className="ibtn" data-tip={t('btn.clear')} aria-label={t('btn.clear')} disabled={disabled} onClick={onClear}><Icon name="delete_sweep" /></button>;
 }

@@ -1,3 +1,4 @@
+import { EventEmitter } from 'node:events';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DevRequestError, startDevServer } from '../../../electron/dev/listener.js';
@@ -134,4 +135,15 @@ test('POST /ui: with the token, to the function that does it; without it, or whe
     assert.deepEqual(seen, [{ action: 'click', selector: 'b' }]);
     assert.equal((await post(without, without.token)).status, 404); // no listener for the screen
   } finally { await withUi.close(); await without.close(); }
+});
+
+test('reload loads the page again, not from the cache, and answers when it has loaded', async () => {
+  const contents = new EventEmitter();
+  let asked = 0;
+  contents.reloadIgnoringCache = () => { asked++; setImmediate(() => contents.emit('did-finish-load')); };
+  assert.deepEqual(await runUiAction(contents, parseUiRequest({ action: 'reload' }), { settleMs: 0 }), { reloaded: true });
+  assert.equal(asked, 1);
+  assert.equal(contents.listenerCount('did-finish-load') + contents.listenerCount('did-fail-load'), 0);
+  contents.reloadIgnoringCache = () => {};
+  await assert.rejects(runUiAction(contents, parseUiRequest({ action: 'reload' }), { settleMs: 0, loadTimeoutMs: 5 }), e => e.code === 'RELOAD_FAILED');
 });

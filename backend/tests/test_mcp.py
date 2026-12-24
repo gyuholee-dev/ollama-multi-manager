@@ -400,7 +400,7 @@ async def test_a_window_that_is_hidden_is_refused_with_its_reason_not_waited_for
 
 # ---- operating the screen (developer mode and the control switch)
 
-UI_TOOLS = {"find_elements", "click_element", "type_text", "press_key", "scroll_element", "set_element_value", "get_page_text"}
+UI_TOOLS = {"find_elements", "click_element", "type_text", "press_key", "scroll_element", "set_element_value", "get_page_text", "reload_page"}
 
 
 def ui_listener(requests, status=200, reply=None):
@@ -444,6 +444,7 @@ async def test_what_is_asked_of_the_screen_goes_to_the_app_as_it_is_asked(env):
         await client.call_tool("set_element_value", {"selector": "#port", "value": "9200"})
         await client.call_tool("find_elements", {"selector": "button", "limit": 5})
         await client.call_tool("get_page_text", {"selector": "main", "max_chars": 100})
+        await client.call_tool("reload_page", {})
     assert all(path == "/ui" and auth == "Bearer shot-token" for path, auth, _ in requests)
     bodies = [b for _, _, b in requests]
     assert bodies[0] == {"action": "click", "selector": ".card button", "text": "Monitor", "index": 1, "double": True, "modifiers": ["shift"], "instance_id": 3}
@@ -453,6 +454,7 @@ async def test_what_is_asked_of_the_screen_goes_to_the_app_as_it_is_asked(env):
     assert bodies[4] == {"action": "set_value", "selector": "#port", "value": "9200", "index": 0}
     assert bodies[5] == {"action": "find", "selector": "button", "limit": 5}
     assert bodies[6] == {"action": "text", "selector": "main", "max_chars": 100}
+    assert bodies[7] == {"action": "reload"}
 
 
 async def test_a_refusal_of_the_app_reaches_the_model_with_its_reason(env):

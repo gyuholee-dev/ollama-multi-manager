@@ -28,7 +28,7 @@ function Frame({ title, value, left, right, avg, children }: FrameProps) {
       <svg className="rqc" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={title}>
         {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className="gl" vectorEffect="non-scaling-stroke" />)}
         {children}
-        {avg && <line x1="0" x2={W} y1={avg.y.toFixed(1)} y2={avg.y.toFixed(1)} className="av" vectorEffect="non-scaling-stroke" />}
+        {avg && <line x1="0" x2={W} y1="0" y2="0" style={{ transform: `translateY(${avg.y.toFixed(1)}px)` }} className="av" vectorEffect="non-scaling-stroke" />}
       </svg></div>
       <div className="chf sub"><span>{left}</span><span>{right}</span></div>
     </div>
@@ -54,6 +54,7 @@ export function LineChart({ title, value, points, left, right, max, floor = 1, f
   const mean = shown.length ? shown.reduce((a, b) => a + b, 0) / shown.length : null;
   const yOf = (v: number) => H - 3 - (Math.min(v, top) / top) * (H - 6);
   const step = points.length > 1 ? W / (points.length - 1) : W;
+  const lead = Math.max(0, points.findIndex((p) => p != null));
   const runs: string[][] = [[]];
   points.forEach((p, k) => {
     if (p == null) { if (runs.at(-1)?.length) runs.push([]); return; }
@@ -67,7 +68,10 @@ export function LineChart({ title, value, points, left, right, max, floor = 1, f
           const [x = '0', y = '0'] = (r[0] ?? '').split(',');
           pts = [`${Math.max(0, +x - 3)},${y}`, `${Math.min(W, +x + 3)},${y}`];
         }
-        return <polyline key={k} fill="none" stroke="var(--accent)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" points={pts.join(' ')} />;
+        // The path can only move smoothly to one with as many commands. While a graph is still filling up, the slots before its first
+        // reading are put on that reading (nothing to see), so the count stays the same as readings arrive.
+        if (k === 0) pts = [...Array<string>(lead).fill(pts[0] ?? ''), ...pts];
+        return <path key={k} fill="none" stroke="var(--accent)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" d={`M${pts.join('L')}`} />;
       })}
     </Frame>
   );
@@ -87,15 +91,14 @@ export function BarChart({ title, value, bars, left, right, max: scale }: { titl
   return (
     <Frame title={title} value={value} left={left} right={right} avg={mean != null ? { text: mean.toFixed(1), y: H - (mean / max) * (H - 4) } : undefined}>
       {bars.map((b, k) => {
-        if (!b.total) return null;
-        const bh = Math.max(2, (b.total / max) * (H - 4));
-        const eh = (b.errors / b.total) * bh;
+        const bh = b.total ? Math.max(2, (b.total / max) * (H - 4)) : 0;
+        const eh = b.total ? (b.errors / b.total) * bh : 0;
         const x = (k * bw + 0.5).toFixed(1);
         const w = Math.max(1, bw - 1).toFixed(1);
         return (
           <g key={k}>
             <rect x={x} y={(H - bh).toFixed(1)} width={w} height={(bh - eh).toFixed(1)} fill="var(--accent)" />
-            {eh > 0 && <rect x={x} y={(H - eh).toFixed(1)} width={w} height={eh.toFixed(1)} fill="var(--err)" />}
+            <rect x={x} y={(H - eh).toFixed(1)} width={w} height={eh.toFixed(1)} fill="var(--err)" />
           </g>
         );
       })}

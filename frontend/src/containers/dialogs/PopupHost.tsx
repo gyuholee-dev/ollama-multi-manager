@@ -16,7 +16,7 @@ export function PopupHost() {
     <Dialog id="pop" key={popup.title + popup.msg} data-k={popup.kind} aria-live="assertive" onClose={() => close(false)}>
       <div className="pb">
         <div className="pi"><Icon name={ICON[popup.kind]} /></div>
-        <div className="pt"><h3>{popup.title}</h3><p>{popup.msg}</p></div>
+        <div className="pt"><h3>{popup.title}</h3><p data-copy-area="">{popup.msg}</p></div>
       </div>
       <div className="btns">
         {popup.cancel && <button type="button" id="pc" onClick={() => close(false)}>{popup.cancel}</button>}

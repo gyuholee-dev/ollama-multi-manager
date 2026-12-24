@@ -27,12 +27,12 @@ function DownloadRow({ task }: { task: PullTask }) {
   return (
     <div className="mrow mrow--dl" id={`dl-${task.id}`} data-s={task.status}>
       <span className="mrow__title">
-        <a className="inline mrow__icon" href={`https://ollama.com/library/${encodeURI(task.model)}`} target="_blank" rel="noopener noreferrer" aria-label={t('mdl.library')} title={t('mdl.library')}><Icon name="open_in_new" /></a>
-        <span className="mrow__name">{task.model}</span><span className="sub mrow__size" title={sizeHint}>{text}</span>
+        <a className="inline mrow__icon" href={`https://ollama.com/library/${encodeURI(task.model)}`} target="_blank" rel="noopener noreferrer" aria-label={t('mdl.library')} data-tip={t('mdl.library')}><Icon name="open_in_new" /></a>
+        <span className="mrow__name" data-copy-area="">{task.model}</span><span className="sub mrow__size" title={sizeHint}>{text}</span>
       </span>
       <span className="mrow__acts">
-        <button type="button" className="inline" aria-label={t(off ? 'btn.resume' : 'btn.pause')} title={t(off ? 'btn.resume' : 'btn.pause')} onClick={() => void pullAction(task.id, off ? 'resume' : 'pause')}><Icon name={off ? 'play_arrow' : 'pause'} /></button>
-        <button type="button" className="inline" aria-label={t('btn.delete')} title={t('btn.delete')} onClick={() => void removePull(task.id)}><Icon name="delete" /></button>
+        <button type="button" className="inline" aria-label={t(off ? 'btn.resume' : 'btn.pause')} data-tip={t(off ? 'btn.resume' : 'btn.pause')} onClick={() => void pullAction(task.id, off ? 'resume' : 'pause')}><Icon name={off ? 'play_arrow' : 'pause'} /></button>
+        <button type="button" className="inline" aria-label={t('btn.delete')} data-tip={t('btn.delete')} onClick={() => void removePull(task.id)}><Icon name="delete" /></button>
       </span>
       <span className="mrow__bar"><span className={`dl${off ? ' off' : ''}`}><i style={{ width: `${task.percent ?? 0}%` }} /></span></span>
     </div>
@@ -57,7 +57,7 @@ function RawBlock({ title, text }: { title: string; text: string }) {
         </span>
         <button type="button" className={done ? 'inline inline--done' : 'inline'} aria-label={t('btn.copy')} title={done ? t('btn.copied') : t('btn.copy')} onClick={() => void copy()}><Icon name={done ? 'check' : 'content_copy'} /></button>
       </div>
-      <Slide open={open}><pre className="raw__text">{text}</pre></Slide>
+      <Slide open={open}><pre className="raw__text" data-copy-area="">{text}</pre></Slide>
     </>
   );
 }
@@ -110,15 +110,15 @@ function ModelRow({ model, onEdit }: { model: InstalledModel; onEdit: () => void
         {parent
           // a derived model is not in the library: a branch mark before its name; a model of the library has the link icon
           ? <span className="mrow__icon mrow__branch" aria-hidden="true"><Icon name="subdirectory_arrow_right" /></span>
-          : <a className="inline mrow__icon" href={`https://ollama.com/library/${encodeURI(model.name)}`} target="_blank" rel="noopener noreferrer" aria-label={t('mdl.library')} title={t('mdl.library')}><Icon name="open_in_new" /></a>}
-        <span className="mrow__name">{model.name}</span>
+          : <a className="inline mrow__icon" href={`https://ollama.com/library/${encodeURI(model.name)}`} target="_blank" rel="noopener noreferrer" aria-label={t('mdl.library')} data-tip={t('mdl.library')}><Icon name="open_in_new" /></a>}
+        <span className="mrow__name" data-copy-area="">{model.name}</span>
         <span className="sub mrow__size" title={sizeTitle(model.size)}>· {sizeText(model.size)}</span>
         {parent && <span className="mrow__chip" title={normModel(parent) === normModel(model.name) ? undefined : t('mdl.derivedFrom', { n: parent })}>{t('mdl.derived')}</span>}
       </span>
       <span className="mrow__acts">
-        <button type="button" className={cloning ? 'inline inline--on' : 'inline'} aria-expanded={cloning} aria-label={t('mdl.clone')} title={t('mdl.clone')} onClick={() => setCloning(!cloning)}><Icon name="control_point_duplicate" /></button>
-        <button type="button" className="inline" aria-label={t('mdl.edit')} title={t('mdl.edit')} onClick={onEdit}><Icon name="edit" /></button>
-        <button type="button" className="inline" aria-label={t('btn.delete')} title={t('btn.delete')} onClick={() => void removeModel(model.name)}><Icon name="delete" /></button>
+        <button type="button" className={cloning ? 'inline inline--on' : 'inline'} aria-expanded={cloning} aria-label={t('mdl.clone')} data-tip={t('mdl.clone')} onClick={() => setCloning(!cloning)}><Icon name="control_point_duplicate" /></button>
+        <button type="button" className="inline" aria-label={t('mdl.edit')} data-tip={t('mdl.edit')} onClick={onEdit}><Icon name="edit" /></button>
+        <button type="button" className="inline" aria-label={t('btn.delete')} data-tip={t('btn.delete')} onClick={() => void removeModel(model.name)}><Icon name="delete" /></button>
       </span>
       <Slide open={cloning}><CloneRow base={model.name} onClose={() => setCloning(false)} /></Slide>
     </div>
@@ -162,10 +162,10 @@ function ModelEditor({ name, onBack }: { name: string; onBack: () => void }) {
   };
 
   const parent = derivedFrom(model?.details);
-  const info = (k: string, v: string) => <div className="kv"><label>{k}</label><span>{v}</span></div>;
+  const info = (k: string, v: string) => <div className="kv"><label>{k}</label><span data-copy-area="">{v}</span></div>;
   return (
     <>
-      <PageTitle onBack={onBack} onClose={close}>{name}</PageTitle>
+      <PageTitle onBack={onBack} onClose={close}><span data-copy-area="">{name}</span></PageTitle>
       <DialogBody>
         <div className="box fgroup"><div className="fgroup__head"><h4 className="fgroup__title">{t('mdl.edit.info')}</h4></div>
           {model && info(t('mdl.info.size'), sizeBoth(model.size))}
@@ -177,7 +177,7 @@ function ModelEditor({ name, onBack }: { name: string; onBack: () => void }) {
               {info(t('mdl.detail.ctx'), detail.context_length ? fmtCtx(detail.context_length) : '-')}
               {info(t('mdl.detail.abilities'), detail.capabilities.join(', ') || '-')}
               <div className="kv"><label>{t('mdl.detail.params')}</label>
-                <span>{detail.parameters.length ? <div className="ml">{detail.parameters.map((p, n) => <div key={n}>{p.key} {p.value}</div>)}</div> : t('mdl.detail.none')}</span></div>
+                <span>{detail.parameters.length ? <div className="ml" data-copy-area="">{detail.parameters.map((p, n) => <div key={n}>{p.key} {p.value}</div>)}</div> : t('mdl.detail.none')}</span></div>
             </>
           ) : failed ? <div className="sub">{t('mdl.detail.failed')}</div> : null}
         </div>
