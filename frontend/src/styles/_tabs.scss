@@ -51,6 +51,7 @@ main .sh__tools .ibtn {
     color: inherit;
   }
 
+  &[aria-pressed=true],
   &:active:not(:disabled) {
     background: $btn-active;
   }

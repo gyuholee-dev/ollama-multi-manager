@@ -1,9 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { LogArea } from '@/components/common/LogArea';
+import { useEffect, useState, type ReactNode } from 'react';
 import { api } from '@/api/client';
 import type { InstanceSample, Perf, RequestDetail, RequestEntry, RequestsResponse, SeriesPoint } from '@/api/types';
 import { BarChart, LineChart, niceMax } from '@/components/charts/Charts';
 import { Collapse } from '@/components/common/Collapse';
-import { ClearButton, CopyButton } from '@/components/common/ListTools';
+import { ClearButton, CopyButton, WrapButton } from '@/components/common/ListTools';
 import { Section } from '@/components/common/Section';
 import { Tip } from '@/components/common/Tip';
 import type { InstanceView } from '@/lib/derive';
@@ -97,17 +98,8 @@ function RequestRow({ iid, r }: { iid: number; r: RequestEntry }) {
 /** The instance's own output (what the log section of the page shows for it), following the newest line. */
 function InstanceLog({ mine }: { mine: StoredLine[] }) {
   const t = useT();
-  const box = useRef<HTMLDivElement>(null);
-  const atEnd = useRef(true);
-  const newest = mine.at(-1)?.id;
-  const el = box.current;
-  if (el) atEnd.current = el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
-  useLayoutEffect(() => {
-    if (box.current && atEnd.current) box.current.scrollTop = box.current.scrollHeight;
-  }, [newest, mine.length]);
   if (!mine.length) return <div className="sub">{t('im.logNone')}</div>;
-  // a line is an element of its own: a selection in it survives new lines (and is what the shell's "Copy" menu takes)
-  return <div className="ilog" ref={box} data-copy-area="">{mine.map((l) => <div className="logl" key={l.id}>{`[${hms(l.ts)}] ${l.m}`}</div>)}</div>;
+  return <LogArea name="ilog" lines={mine} />;
 }
 
 const fixed = (v: number | null | undefined, digits = 1): string => (v == null ? '-' : v.toFixed(digits));
@@ -294,7 +286,7 @@ export function MonitorBody({ id, view, folds = true }: { id: number; view: Inst
         },
         {
           id: 'ilog', hint: t('h.ilog'), title: t('im.log'), boxed: true, body: <InstanceLog mine={mine} />,
-          tools: <><CopyButton text={logText} disabled={!mine.length} /><ClearButton onClear={() => clearLog(view.name)} disabled={!mine.length} /></>,
+          tools: <><WrapButton /><CopyButton text={logText} disabled={!mine.length} /><ClearButton onClear={() => clearLog(view.name)} disabled={!mine.length} /></>,
         },
       ],
     },

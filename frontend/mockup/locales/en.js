@@ -31,6 +31,7 @@
   'new.models': 'Served models', 'new.toggle': 'Expand/collapse {n}', 'new.noModels': 'No models downloaded',
 
   'log.all': 'All', 'log.app': 'App',
+  'log.wrap': '줄바꿈',
   'ext.name': 'Default instance', 'ext.managed': 'Externally managed',
   'card.none': 'No model loaded', 'card.line': 'Port {port} · Context {ctx} · {mem} {gb}',
 

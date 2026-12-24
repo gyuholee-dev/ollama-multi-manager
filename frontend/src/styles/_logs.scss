@@ -7,26 +7,181 @@
   padding: 14px;
 }
 
-// one log line (an element of its own, so that a selection survives new lines); an empty line keeps its height
+// one log line (an element of its own, so that a selection survives new lines); an empty line keeps its height. What wraps goes on
+// past the time ("[hh:mm:ss] "), so that where a line starts is seen
 .logl {
   min-height: 20px;
+  padding-left: 11ch;
+  text-indent: -11ch;
 }
 
-// the log areas (main view, instance): one height (--log-h), and the scrollbar at the edge of the box like the recent requests' (the text keeps its place)
-.logs {
-  height: var(--log-h);
+// a warning of the app's own: the whole line
+.logl--warn .hl-msg {
+  color: inherit;
+}
+
+// highlighting (lib/logHighlight.ts): the message stands out, what every line has steps back, colour is for what needs attention
+.logl--warn {
+  color: var(--warn);
+}
+
+.hl-src,
+.hl-word {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hl-msg {
+  color: var(--text);
+}
+
+.hl-dim {
+  color: color-mix(in srgb,var(--sub) 70%,var(--card));
+}
+
+.hl-ok {
+  color: var(--ok);
+}
+
+.hl-warn {
+  color: var(--warn);
+}
+
+.hl-err {
+  color: var(--err);
+}
+
+// the log areas (main view, instance): one height (--log-h). Their scrollbars are drawn by the page (lib/logBars.ts) in lanes of
+// their own at the edges of the box, so that no text runs under them: 14px at the side, and at the bottom when lines do not wrap.
+.logbox {
+  position: relative;
   margin: 0 -14px;
-  padding: 0 14px;
-  scrollbar-gutter: stable;
+  padding-right: 14px;
+}
+
+.logs,
+.ilog {
+  padding: 0 6px 0 14px;
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: none;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font: .75rem/20px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   color: var(--sub);
 }
 
-// an icon button (copy, clear): square, no frame
+.logs {
+  height: var(--log-h);
+}
+
+.ilog {
+  max-height: var(--log-h);
+}
+
+// as the system's bars look and move: a slim thumb without a rail, wider while the pointer is on its lane or holds it
+.sbar {
+  position: absolute;
+  touch-action: none;
+
+  &[data-off] {
+    visibility: hidden;
+  }
+
+  &[data-axis=y] {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 14px;
+  }
+
+  // (it keeps clear of the box's round corners)
+  &[data-axis=x] {
+    display: none;
+    right: 18px;
+    bottom: 0;
+    left: 12px;
+    height: 14px;
+  }
+
+  &__thumb {
+    position: absolute;
+    border-radius: 5px;
+    background: light-dark(#b0b0b0,#4a4a4a);
+    transition: width .15s ease,height .15s ease,background-color .15s ease;
+  }
+
+  &[data-axis=y] &__thumb {
+    top: 0;
+    right: 2px;
+    width: 6px;
+  }
+
+  &[data-axis=x] &__thumb {
+    bottom: 2px;
+    left: 0;
+    height: 6px;
+  }
+
+  &:hover &__thumb,
+  &__thumb:active {
+    background: light-dark(#8f8f8f,#6a6a6a);
+  }
+
+  &[data-axis=y]:hover &__thumb,
+  &[data-axis=y] &__thumb:active {
+    width: 10px; // (it grows inwards: the gap to the edge stays)
+  }
+
+  &[data-axis=x]:hover &__thumb,
+  &[data-axis=x] &__thumb:active {
+    height: 10px;
+  }
+}
+
+// wrapping switched off: a line stays on its row and the log scrolls sideways, its bar down at the bottom edge of the box (the box's
+// own bottom padding of 14px is the bar's lane)
+.logbox.nowrap {
+  margin-bottom: -14px;
+  padding-bottom: 14px;
+
+  .logs,
+  .ilog {
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .sbar[data-axis=x] {
+    display: block;
+  }
+
+  .sbar[data-axis=y] {
+    bottom: 14px;
+  }
+
+  // as wide as its text: where the line ends is known (lib/logScroll.ts)
+  .logl {
+    width: max-content;
+  }
+
+  // a line that goes on past the right edge fades into the box there; a line that ends before it is left alone. The fade sticks to the
+  // edge by itself (nothing is computed while the log is scrolled, so it does not tremble), takes no room, and reaches over the
+  // right padding
+  .logl[data-cut]::after {
+    content: '';
+    display: inline-block;
+    position: sticky;
+    right: -6px;
+    width: 54px;
+    height: 20px;
+    margin-left: -54px;
+    vertical-align: top;
+    pointer-events: none;
+    background: linear-gradient(to right,transparent,var(--surf) 48px);
+  }
+}
+
+// an icon button (wrap, copy, clear): square, no frame
 .ibtn {
   width: 28px;
   height: 28px;
@@ -46,6 +201,12 @@
 
   &:disabled {
     opacity: .4;
+  }
+
+  // switched on
+  &[aria-pressed=true] {
+    background: var(--ghost-hover);
+    color: var(--text);
   }
 }
 

@@ -22,12 +22,14 @@ interface UiState {
   collapsed: SectionId[];
   monitorMode: 'window' | 'panel'; // how the monitor button opens a monitor: the way it was last used (the panel at first)
   panelSide: 'left' | 'right'; // which side of the main view the monitor panel sits on
+  logWrap: boolean; // long log lines go on to the next row (else the log scrolls sideways)
 
   setReady: () => void;
   setConnected: (up: boolean) => void;
   setFrozen: (on: boolean) => void;
   setStatus: (text: string) => void;
   setLogFilter: (name: string) => void;
+  toggleLogWrap: () => void;
   sortBy: (key: SortKey) => void;
   toggleSum: (id: string) => void;
   toggleMon: (id: string) => void;
@@ -58,12 +60,14 @@ export const useUiStore = create<UiState>()(
       collapsed: [],
       monitorMode: 'panel',
       panelSide: 'right',
+      logWrap: false,
 
       setReady: () => set({ ready: true }),
       setConnected: (connected) => set({ connected }),
       setFrozen: (frozen) => set({ frozen }),
       setStatus: (status) => set({ status }),
       setLogFilter: (logFilter) => set({ logFilter }),
+      toggleLogWrap: () => set({ logWrap: !get().logWrap }),
       sortBy: (key) => {
         const { sortKey, sortDir } = get();
         set(sortKey === key ? { sortDir: (-sortDir) as 1 | -1 } : { sortKey: key, sortDir: 1 });
@@ -89,7 +93,7 @@ export const useUiStore = create<UiState>()(
         }
         return s as never;
       },
-      partialize: (s) => ({ sortKey: s.sortKey, sortDir: s.sortDir, sumOn: s.sumOn, monOff: s.monOff, imHide: s.imHide, imFold: s.imFold, collapsed: s.collapsed, monitorMode: s.monitorMode, panelSide: s.panelSide }),
+      partialize: (s) => ({ sortKey: s.sortKey, sortDir: s.sortDir, sumOn: s.sumOn, monOff: s.monOff, imHide: s.imHide, imFold: s.imFold, collapsed: s.collapsed, monitorMode: s.monitorMode, panelSide: s.panelSide, logWrap: s.logWrap }),
     },
   ),
 );

@@ -95,20 +95,6 @@ dialog:not(.popup) > .dh {
   }
 }
 
-// the instance's own log in the monitor window
-.ilog {
-  max-height: var(--log-h);
-  margin: 0 -14px;
-  padding: 0 14px;
-  scrollbar-gutter: stable;
-  overflow-x: hidden;
-  overflow-y: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font: .75rem/20px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  color: var(--sub);
-}
-
 // the monitor in a window of its own (#monitor=<id>): the same look and colours as the dialogs and the main view (the surface is --bg)
 .mwm {
   display: contents; // only there so that the page's button styles (which look for <main>) apply

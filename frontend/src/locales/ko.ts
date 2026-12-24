@@ -36,6 +36,7 @@ const ko: Messages = {
   'new.models': '허용 모델', 'new.toggle': '{n} 펼치기/숨기기', 'new.noModels': '다운로드된 모델이 없습니다',
 
   'log.all': '전체', 'log.app': '앱',
+  'log.wrap': '줄바꿈',
   'ext.name': '기본 인스턴스', 'ext.managed': '외부 관리',
   'card.none': '로드된 모델 없음', 'card.line': '포트 {port} · 컨텍스트 {ctx} · {mem} {gb}',
 

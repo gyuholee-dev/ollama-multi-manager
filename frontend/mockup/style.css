@@ -1514,19 +1514,145 @@ dialog:not(#pop) .dbody,
 
 .logl {
   min-height: 20px;
+  padding-left: 11ch;
+  text-indent: -11ch;
 }
 
-.logs {
-  height: var(--log-h);
+.logl--warn .hl-msg {
+  color: inherit;
+}
+
+.logl--warn {
+  color: var(--warn);
+}
+
+.hl-src,
+.hl-word {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hl-msg {
+  color: var(--text);
+}
+
+.hl-dim {
+  color: color-mix(in srgb, var(--sub) 70%, var(--card));
+}
+
+.hl-ok {
+  color: var(--ok);
+}
+
+.hl-warn {
+  color: var(--warn);
+}
+
+.hl-err {
+  color: var(--err);
+}
+
+.logbox {
+  position: relative;
   margin: 0 -14px;
-  padding: 0 14px;
-  scrollbar-gutter: stable;
+  padding-right: 14px;
+}
+
+.logs,
+.ilog {
+  padding: 0 6px 0 14px;
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: none;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font: 0.75rem/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--sub);
+}
+
+.logs {
+  height: var(--log-h);
+}
+
+.ilog {
+  max-height: var(--log-h);
+}
+
+.sbar {
+  position: absolute;
+  touch-action: none;
+}
+.sbar[data-off] {
+  visibility: hidden;
+}
+.sbar[data-axis=y] {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+}
+.sbar[data-axis=x] {
+  display: none;
+  right: 18px;
+  bottom: 0;
+  left: 12px;
+  height: 14px;
+}
+.sbar__thumb {
+  position: absolute;
+  border-radius: 5px;
+  background: light-dark(#b0b0b0, #4a4a4a);
+  transition: width 0.15s ease, height 0.15s ease, background-color 0.15s ease;
+}
+.sbar[data-axis=y] .sbar__thumb {
+  top: 0;
+  right: 2px;
+  width: 6px;
+}
+.sbar[data-axis=x] .sbar__thumb {
+  bottom: 2px;
+  left: 0;
+  height: 6px;
+}
+.sbar:hover .sbar__thumb, .sbar__thumb:active {
+  background: light-dark(#8f8f8f, #6a6a6a);
+}
+.sbar[data-axis=y]:hover .sbar__thumb, .sbar[data-axis=y] .sbar__thumb:active {
+  width: 10px;
+}
+.sbar[data-axis=x]:hover .sbar__thumb, .sbar[data-axis=x] .sbar__thumb:active {
+  height: 10px;
+}
+
+.logbox.nowrap {
+  margin-bottom: -14px;
+  padding-bottom: 14px;
+}
+.logbox.nowrap .logs,
+.logbox.nowrap .ilog {
+  white-space: pre;
+  overflow-x: auto;
+}
+.logbox.nowrap .sbar[data-axis=x] {
+  display: block;
+}
+.logbox.nowrap .sbar[data-axis=y] {
+  bottom: 14px;
+}
+.logbox.nowrap .logl {
+  width: max-content;
+}
+.logbox.nowrap .logl[data-cut]::after {
+  content: "";
+  display: inline-block;
+  position: sticky;
+  right: -6px;
+  width: 54px;
+  height: 20px;
+  margin-left: -54px;
+  vertical-align: top;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--surf) 48px);
 }
 
 .ibtn {
@@ -1547,6 +1673,10 @@ dialog:not(#pop) .dbody,
 }
 .ibtn:disabled {
   opacity: 0.4;
+}
+.ibtn[aria-pressed=true] {
+  background: var(--ghost-hover);
+  color: var(--text);
 }
 
 .sh__tools,
@@ -1761,7 +1891,7 @@ main .sh__tools .ibtn:hover:not(:disabled) {
   background: light-dark(#cbcbcb, color-mix(in srgb, var(--btn) 50%, var(--surf)));
   color: inherit;
 }
-main .sh__tools .ibtn:active:not(:disabled) {
+main .sh__tools .ibtn[aria-pressed=true], main .sh__tools .ibtn:active:not(:disabled) {
   background: light-dark(#bcbcbc, color-mix(in srgb, var(--btn) 25%, var(--surf)));
 }
 
@@ -1908,19 +2038,6 @@ dialog:not(.popup) > .dh > .btns {
   justify-content: flex-end;
   flex-wrap: wrap;
   padding: 0 16px 10px;
-}
-
-.ilog {
-  max-height: var(--log-h);
-  margin: 0 -14px;
-  padding: 0 14px;
-  scrollbar-gutter: stable;
-  overflow-x: hidden;
-  overflow-y: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font: 0.75rem/20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color: var(--sub);
 }
 
 .mwm {
