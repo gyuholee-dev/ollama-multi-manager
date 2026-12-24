@@ -1,6 +1,6 @@
 // logs
 
-#lbox {
+.lbox {
   --surf: var(--card);
   background: var(--card);
   border-radius: 12px;
@@ -13,7 +13,7 @@
 }
 
 // the log areas (main view, instance): one height (--log-h), and the scrollbar at the edge of the box like the recent requests' (the text keeps its place)
-#logs {
+.logs {
   height: var(--log-h);
   margin: 0 -14px;
   padding: 0 14px;

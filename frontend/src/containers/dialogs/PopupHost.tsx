@@ -13,7 +13,7 @@ export function PopupHost() {
   useEffect(() => { ok.current?.focus(); }, [popup]);
   if (!popup) return null;
   return (
-    <Dialog id="pop" key={popup.title + popup.msg} data-k={popup.kind} aria-live="assertive" onClose={() => close(false)}>
+    <Dialog id="pop" className="popup" key={popup.title + popup.msg} data-k={popup.kind} aria-live="assertive" onClose={() => close(false)}>
       <div className="pb">
         <div className="pi"><Icon name={ICON[popup.kind]} /></div>
         <div className="pt"><h3>{popup.title}</h3><p data-copy-area="">{popup.msg}</p></div>

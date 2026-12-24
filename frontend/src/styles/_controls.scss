@@ -1,4 +1,5 @@
 // controls
+@use 'mixins' as *;
 
 input.sw {
   appearance: none;
@@ -46,13 +47,7 @@ input.sw {
   margin: 0 0 12px;
   padding: 14px;
   border-radius: 12px;
-
-  // on the surface of a dialog, a page or the monitor window (--bg), a box is the lighter shade (--box)
-  dialog &,
-  .page &,
-  .mwin & {
-    background: var(--box);
-  }
+  background: var(--box); // (a box is only on a dialog, a page or the monitor window)
 
   &:last-child {
     margin-bottom: 0;
@@ -79,28 +74,6 @@ input.sw {
 
 label {
   white-space: nowrap;
-}
-
-.cat {
-  margin-bottom: 12px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-
-  > .ti {
-    display: block;
-    margin-bottom: 4px;
-    font-weight: 500;
-    font-size: 1rem;
-  }
-}
-
-.box>.ti {
-  display: block;
-  margin-bottom: 4px;
-  font-weight: 500;
-  font-size: 1rem;
 }
 
 h3 {
@@ -144,34 +117,6 @@ button {
   }
 }
 
-a.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  text-decoration: none;
-  color: inherit;
-  background: var(--btn);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  white-space: nowrap;
-
-  &:hover {
-    background: light-dark(#cbcbcb,color-mix(in srgb,var(--btn) 50%,var(--surf)));
-  }
-
-  &:active {
-    background: light-dark(#bcbcbc,color-mix(in srgb,var(--btn) 25%,var(--surf)));
-  }
-
-  &.small {
-    width: 28px;
-    height: 28px;
-  }
-}
-
 button:disabled {
   opacity: .5;
   cursor: not-allowed;
@@ -188,28 +133,28 @@ button:disabled {
 }
 
 button:hover {
-  background: light-dark(#cbcbcb,color-mix(in srgb,var(--btn) 50%,var(--surf)));
+  background: $btn-hover;
 }
 
 button:active {
-  background: light-dark(#bcbcbc,color-mix(in srgb,var(--btn) 25%,var(--surf)));
+  background: $btn-active;
 }
 
+// ---- surfaces
+// --surf is what a button's hover and press shades are mixed with, --fill-hover the fill of a borderless control under the pointer.
+// The surface of a dialog, a page or the monitor window is --bg: what is on it (a box) is --box, and what is in a box (a fold's panel)
+// is --fold, without a border.
 .card {
   --surf: var(--card);
 }
 
 dialog,
 .page,
-.mwin {
-  --surf: var(--bg);
-}
-
+.mwin,
 .box {
   --surf: var(--bg);
 }
 
-// the surface of a dialog, a page or the monitor window is --bg: what is on it (a box) is --box, and what is in a box (a fold's panel) is --fold, without a border
 dialog .box,
 .page .box,
 .mwin .box {
@@ -221,6 +166,14 @@ dialog .box,
     --fill-hover: inherit; // the fold's panel takes the box's hover fill: no rule of its own
     background: var(--fold);
     border: 0;
+  }
+}
+
+.btns {
+  display: flex;
+
+  > * + * {
+    margin-left: 6px;
   }
 }
 

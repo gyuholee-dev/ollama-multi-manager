@@ -1,18 +1,9 @@
 // dialog
+@use 'mixins' as *;
 
 // the heading of a title row: two px in from the edge, as its first letter would sit
 h3 > .ttl {
   margin-left: 2px;
-}
-
-dialog h3 button {
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: .75rem;
 }
 
 // the buttons of a title (close, back) look like the page header's: an icon, no border or fill, a hover shade (the same while pressed)
@@ -30,16 +21,6 @@ dialog h3 .inline,
   .material-icons {
     font-size: 1rem;
   }
-}
-
-dialog h3 {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  margin: 0 0 8px;
-  padding: 16px 0 8px;
-  line-height: 26px;
-  background: var(--bg);
 }
 
 // a state badge next to the title looks as it does on the card: the title's line height and weight are not the badge's
@@ -78,7 +59,7 @@ dialog {
 }
 
 // The big dialogs: the title stays put, only the body below it scrolls (so the scrollbar does not run beside the title)
-dialog:not(#pop),
+dialog:not(.popup),
 .mwin {
   padding: 0;
   overflow: clip; // clipped, not scrollable: only the body scrolls, even when something inside takes focus
@@ -88,17 +69,8 @@ dialog:not(#pop),
     flex-direction: column;
   }
 
-  >h3 {
-    flex: none;
-    position: static;
-    margin: 0;
-    padding: 14px 16px 10px; // 14 + the 26px line + 10: a title row of 50px
-    display: flex;
-    align-items: center;
-
-    > .inline:last-child {
-      margin-left: auto; // the close button at the right end
-    }
+  > h3 {
+    @include title-row;
   }
 
   .dbody {

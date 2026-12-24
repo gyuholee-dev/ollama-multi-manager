@@ -1,30 +1,18 @@
 // header
 
-header,
 main {
-  max-width: 960px;
-  margin: auto;
-  padding: 16px;
-}
-
-main {
-  max-width: none;
-  margin: 0;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  padding-inline: max(16px,calc((100% - 928px)/2));
-}
-
-header {
-  max-width: none;
   margin: 0;
+  padding: 16px max(16px,calc((100% - 928px)/2));
+  overflow-y: auto;
 }
 
 // one row, --header-h high: the title on the left, the buttons on the right
 header {
   flex: none;
   height: var(--header-h);
+  margin: 0;
   padding: 0 16px;
   display: flex;
   align-items: center;

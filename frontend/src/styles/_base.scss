@@ -50,6 +50,6 @@ textarea,
 }
 
 // React mounts into #root; its children (header, main, footer) are laid out as direct children of body
-#root {
+.root {
   display: contents;
 }

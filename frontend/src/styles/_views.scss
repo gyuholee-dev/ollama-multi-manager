@@ -103,16 +103,6 @@
     padding-right: calc(var(--page-pad) - var(--sbw,0px));
   }
 
-  h3 button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    font-size: .75rem;
-  }
-
   // the title is the one thing a page has at its top: the buttons of the page header belong to its own line
   h3 {
     background: var(--bg);

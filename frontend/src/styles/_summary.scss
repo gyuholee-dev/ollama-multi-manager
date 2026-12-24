@@ -1,6 +1,6 @@
 // summary
 
-#sum {
+.sum {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 8px;
@@ -8,7 +8,7 @@
 
 // by the width of the main view's own column (the monitor panel may take a part of the window), not of the window: 607 = 639 less its padding
 @container (max-width: 607px) {
-  #sum {
+  .sum {
     grid-template-columns: minmax(0,1fr);
   }
 }
@@ -59,4 +59,9 @@
     font-weight: 400;
     color: var(--sub);
   }
+}
+
+// a box alone in its grid takes the whole row (the summary's and the system monitor's)
+.sb:only-child {
+  grid-column: 1/-1;
 }

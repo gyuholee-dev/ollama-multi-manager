@@ -1,3 +1,4 @@
+@use 'mixins' as *;
 // the models window: a list of models by family, and the screen that edits one model slides in over it
 
 // the list and the edit screen side by side in a track that slides
@@ -22,16 +23,7 @@
 
   // the title stays put, the body below it scrolls (the rule of the other big windows, which holds for their direct children only)
   > h3 {
-    flex: none;
-    position: static;
-    margin: 0;
-    padding: 14px 16px 10px; // 14 + the 26px line + 10: a title row of 50px
-    display: flex;
-    align-items: center;
-
-    > .inline:last-child {
-      margin-left: auto;
-    }
+    @include title-row;
   }
 }
 
@@ -51,6 +43,8 @@
   // the mark before a name: the library link of a model of the library, the branch mark of a derived one (the same room, so the names line up)
   &__icon {
     flex: none;
+    margin-left: -5px; // its icon lines up with the left edge of the rows above
+    margin-right: 4px;
   }
 
   &__branch {
@@ -117,11 +111,19 @@
       width: calc(100% - 4px);
       height: 2px;
       margin: 0 2px;
+      overflow: hidden;
       border-radius: 1px;
       background: var(--row-line);
 
       i {
+        display: block;
+        height: 100%;
         border-radius: 1px;
+        background: var(--accent);
+      }
+
+      &.off i {
+        background: light-dark(#9a9a9a,#6a6a6a);
       }
     }
   }
@@ -136,16 +138,11 @@
       flex: 1 1 0;
       min-width: 0;
     }
-
-    > button {
-      flex: none;
-      margin-left: 8px;
-    }
   }
 }
 
-// the downloads, one under the other, in a panel of their own (the same as the one of a family below; two classes, as .fold__card, which comes later, has a top margin too)
-.fold__card.mdl-dls {
+// the downloads, one under the other, in a panel of their own (the same as the one of a family below)
+.mdl-dls {
   margin-top: 8px; // under the input row (whose own bottom padding is 4px): 12px between them. Only for the list: the stacked inputs of the settings page keep their spacing
 
   // the text of the first line sits where the text of the first row of a family does: those rows (37px, 1px of it the border at the
@@ -153,12 +150,6 @@
   > .mrow--dl:first-child {
     margin-top: calc(var(--row-trim) * -1 + (var(--row-h) - 1px - 30px) / 2);
   }
-}
-
-// (two classes: the margin of .inline, which comes later, must not win)
-.mrow__title > .mrow__icon {
-  margin-left: -5px; // its icon lines up with the left edge of the rows above
-  margin-right: 4px;
 }
 
 // what opens under a row takes the whole width of it

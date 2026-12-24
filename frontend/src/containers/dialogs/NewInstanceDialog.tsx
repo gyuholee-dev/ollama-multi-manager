@@ -7,7 +7,7 @@ import { useCpuName, useDevices, useExternal } from '@/app/hooks';
 import { Dialog, DialogBody, DialogTitle } from '@/components/common/Dialog';
 import { Fold } from '@/components/common/Fold';
 import { ModelPicker } from '@/components/common/ModelPicker';
-import { fmtCtx, fmtKeep, fmtN, gpuLabel, KEEP } from '@/lib/format';
+import { fmtCtx, fmtKeep, fmtN, KEEP } from '@/lib/format';
 import { copyText } from '@/lib/clipboard';
 import { API_KEY_MIN, randomKey } from '@/lib/random';
 import { gb, gbDecimal } from '@/lib/units';
@@ -18,6 +18,8 @@ import { useT } from '@/locales/useT';
 import { useDialogStore } from '@/stores/dialogStore';
 import { useInstancesStore } from '@/stores/instancesStore';
 import { useSettingsStore } from '@/stores/settingsStore';
+import { CopyInline, KeyInline, SelectField, SwitchField, useDone } from '@/components/common/Fields';
+import { gpuOptions, kvqOptions } from '@/lib/options';
 
 const FALLBACK_PORT = 11435;
 
@@ -56,8 +58,7 @@ function Form({ port: firstPort }: { port: number }) {
   const [idle, setIdle] = useState('10');
   const [lan, setLan] = useState(false);
   const [key, setKey] = useState('');
-  const [keyDone, setKeyDone] = useState(false); // the key is on the clipboard (the check mark on the button)
-  const flashKeyDone = () => { setKeyDone(true); setTimeout(() => setKeyDone(false), 1500); };
+  const [keyDone, flashKeyDone] = useDone(); // the key is on the clipboard (the check mark on the button)
   const copyKey = async () => { if (key && (await copyText(key))) flashKeyDone(); };
   const generateKey = async () => {
     const fresh = randomKey();
@@ -121,28 +122,18 @@ function Form({ port: firstPort }: { port: number }) {
             <Slider label={t('f.parallel')} hint={t('h.parallel')} shown={fmtN(parallel, t)} min={1} max={8} value={parallel} onChange={setParallel} />
           </Fold>
           <Fold title={t('new.advanced')} hint={t('new.advancedT')}>
-            <div className="fld fld--note"><label className="fld__label" htmlFor="gp">{t('f.device')}</label>
-              <span className="fld__select"><select id="gp" value={gpu} onChange={(e) => setGpu(e.target.value)}>
-                {['auto', 'cpu', ...devices.map((d) => String(d.index))].map((g) => <option key={g} value={g}>{gpuLabel(g === 'auto' || g === 'cpu' ? g : +g, devices, t, cpuName)}</option>)}
-              </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.device')}</span></div>
-            <div className="fld fld--note"><label className="fld__label" htmlFor="kvq">{t('f.kvq')}</label>
-              <span className="fld__select"><select id="kvq" value={kvq} onChange={(e) => setKvq(e.target.value as typeof kvq)}>
-                <option value="f16">{t('opt.f16')}</option><option value="q8_0">q8_0</option><option value="q4_0">q4_0</option>
-              </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.kvq')}</span></div>
-            <div className="fld fld--note"><label className="fld__label" htmlFor="fa">{t('f.flash')}</label><input id="fa" className="sw" type="checkbox" role="switch" checked={flash} onChange={(e) => setFlash(e.target.checked)} /><span className="fld__note sub">{t('h.flash')}</span></div>
-            <div className="fld fld--note"><label className="fld__label" htmlFor="as">{t('f.auto')}</label><input id="as" className="sw" type="checkbox" role="switch" checked={auto} onChange={(e) => setAuto(e.target.checked)} /><span className="fld__note sub">{t('h.auto')}</span></div>
+            <SelectField id="gp" label={t('f.device')} hint={t('h.device')} value={gpu} options={gpuOptions(devices, t, cpuName)} onChange={setGpu} />
+            <SelectField id="kvq" label={t('f.kvq')} hint={t('h.kvq')} value={kvq} options={kvqOptions(t)} onChange={(v) => setKvq(v as typeof kvq)} />
+            <SwitchField id="fa" label={t('f.flash')} hint={t('h.flash')} checked={flash} onChange={setFlash} />
+            <SwitchField id="as" label={t('f.auto')} hint={t('h.auto')} checked={auto} onChange={setAuto} />
             {auto && <div className="fld fld--note"><label className="fld__label" htmlFor="ist">{t('f.idle')}</label><input id="ist" className="fld__text" type="number" min={0} max={1440} value={idle} onChange={(e) => setIdle(e.target.value)} /><span className="fld__note sub">{t('h.idle')}</span></div>}
-            <div className="fld fld--note"><label className="fld__label" htmlFor="lan">{t('f.lan')}</label><input id="lan" className="sw" type="checkbox" role="switch" checked={lan} onChange={(e) => setLan(e.target.checked)} /><span className="fld__note sub">{t('h.lan')}</span></div>
-            <div className="fld fld--note">
-              <label className="fld__label" htmlFor="sr">{t('f.saveReq')}</label>
-              <input id="sr" className="sw" type="checkbox" role="switch" checked={saveReq} onChange={(e) => setSaveReq(e.target.checked)} />
-              <span className="fld__note sub">{t('f.saveReqHint')}</span>
-            </div>
+            <SwitchField id="lan" label={t('f.lan')} hint={t('h.lan')} checked={lan} onChange={setLan} />
+            <SwitchField id="sr" label={t('f.saveReq')} hint={t('f.saveReqHint')} checked={saveReq} onChange={setSaveReq} />
             <div className="fld fld--note"><label className="fld__label" htmlFor="ak">{t('f.key')}</label>
               <input id="ak" className="fld__text fld__text--grow" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={key} onChange={(e) => setKey(e.target.value)} />
               {key
-                ? <button type="button" className={keyDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.copy')} title={keyDone ? t('btn.copied') : t('btn.copy')} onClick={() => void copyKey()}><span className="material-icons">{keyDone ? 'check' : 'content_copy'}</span></button>
-                : <button type="button" className={keyDone ? 'inline inline--done' : 'inline'} aria-label={t('btn.genKey')} data-tip={t('btn.genKey')} onClick={() => void generateKey()}><span className="material-icons">{keyDone ? 'check' : 'autorenew'}</span></button>}
+                ? <CopyInline done={keyDone} onClick={() => void copyKey()} />
+                : <KeyInline done={keyDone} onClick={() => void generateKey()} />}
             <span className="fld__note sub">{t('h.key')}</span></div>
           </Fold>
         </div>

@@ -1,0 +1,20 @@
+// what several partials share (no CSS of its own)
+
+// the fills of a button under the pointer and while pressed: mixed from the button's colour and the surface it is on (--surf)
+$btn-hover: light-dark(#cbcbcb,color-mix(in srgb,var(--btn) 50%,var(--surf)));
+$btn-active: light-dark(#bcbcbc,color-mix(in srgb,var(--btn) 25%,var(--surf)));
+
+// the title row of a big window (a dialog, a page, the monitor): it does not scroll with the body, its close button is at the right end
+@mixin title-row {
+  flex: none;
+  margin: 0;
+  padding: 14px 16px 10px; // 14 + the 26px line + 10: a title row of 50px
+  display: flex;
+  align-items: center;
+  line-height: 26px;
+  background: var(--bg);
+
+  > .inline:last-child {
+    margin-left: auto;
+  }
+}

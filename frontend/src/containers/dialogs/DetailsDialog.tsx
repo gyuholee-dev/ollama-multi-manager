@@ -5,10 +5,12 @@ import { changeState, reloadInstances } from '@/app/instanceActions';
 import { ask, fail, notify, popup } from '@/app/dialogs';
 import { useCpuName, useDevices, useExternal, useViews } from '@/app/hooks';
 import { Dialog, DialogBody, DialogTitle } from '@/components/common/Dialog';
+import { FormGroup, KeyInline, SelectField, SwitchField } from '@/components/common/Fields';
 import { ModelPicker } from '@/components/common/ModelPicker';
 import { StateBadge } from '@/components/common/StateBadge';
 import type { InstanceView } from '@/lib/derive';
 import { expAt, fmtCtx, fmtKeep, fmtN, gpuLabel, normModel } from '@/lib/format';
+import { gpuOptions, kvqOptions } from '@/lib/options';
 import { API_KEY_MIN, randomKey } from '@/lib/random';
 import { sizeText } from '@/lib/units';
 import { useT } from '@/locales/useT';
@@ -29,10 +31,6 @@ const Models = ({ items, empty }: { items: { key: string; text: string }[]; empt
   <div className="ml">
     {items.length ? items.map((m, n) => <div key={m.key}>{n > 0 && <div className="gp" />}{m.text}</div>) : <div className="sub">{empty}</div>}
   </div>
-);
-
-const Group = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="box fgroup"><div className="fgroup__head"><h4 className="fgroup__title">{title}</h4></div>{children}</div>
 );
 
 /** What the edit mode lets the user change: the name, the port and the options (the numbers are kept as typed until they are saved). */
@@ -139,63 +137,55 @@ function Details({ view: i }: { view: InstanceView }) {
       <input id={id} className="fld__text" type={type} value={draft?.[k] ?? ''} onChange={(e) => set(k, e.target.value)} />{hint && <span className="fld__note sub">{hint}</span>}</div>
   );
   const sw = (id: string, label: string, k: 'flash' | 'auto' | 'lan' | 'saveReq', hint: string) => (
-    <div className="fld fld--note"><label className="fld__label" htmlFor={id}>{label}</label>
-      <input id={id} className="sw" type="checkbox" role="switch" checked={draft?.[k] ?? false} onChange={(e) => set(k, e.target.checked)} />
-      <span className="fld__note sub">{hint}</span></div>
+    <SwitchField id={id} label={label} hint={hint} checked={draft?.[k] ?? false} onChange={(v) => set(k, v)} />
   );
 
   const body = draft ? (
     <>
-      <Group title={t('det.g.basic')}>
+      <FormGroup title={t('det.g.basic')}>
         {text('e-name', t('f.name'), 'name', 'text', draft.name.trim() !== i.name ? t('det.nameNote') : undefined)}
         {text('e-port', t('f.port'), 'port', 'number', +draft.port !== i.port ? t('det.portNote') : undefined)}
-      </Group>
-      <Group title={t('det.g.access')}>
+      </FormGroup>
+      <FormGroup title={t('det.g.access')}>
         <Row k={t('d.addr')} copy>{addr}</Row>
         {sw('e-lan', t('f.lan'), 'lan', t('h.lan'))}
         <div className="fld fld--note"><label className="fld__label" htmlFor="e-key">{t('f.key')}</label>
           <input id="e-key" className="fld__text fld__text--grow" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={draft.key} onChange={(e) => set('key', e.target.value)} />
-          <button type="button" className="inline" aria-label={t('btn.genKey')} data-tip={t('btn.genKey')} onClick={() => set('key', randomKey())}><span className="material-icons">autorenew</span></button><span className="fld__note sub">{t('h.key')}</span></div>
+          <KeyInline onClick={() => set('key', randomKey())} /><span className="fld__note sub">{t('h.key')}</span></div>
         {sw('e-auto', t('f.auto'), 'auto', t('h.auto'))}
         {draft.auto && text('e-idle', t('f.idle'), 'idle', 'number', t('h.idle'))}
-      </Group>
-      <Group title={t('det.g.perf')}>
-        <div className="fld fld--note"><label className="fld__label" htmlFor="e-gpu">{t('f.device')}</label>
-          <span className="fld__select"><select id="e-gpu" value={draft.gpu} onChange={(e) => set('gpu', e.target.value)}>
-            {['auto', 'cpu', ...devices.map((d) => String(d.index))].map((g) => <option key={g} value={g}>{gpuLabel(g === 'auto' || g === 'cpu' ? g : +g, devices, t, cpuName)}</option>)}
-          </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.device')}</span></div>
+      </FormGroup>
+      <FormGroup title={t('det.g.perf')}>
+        <SelectField id="e-gpu" label={t('f.device')} hint={t('h.device')} value={draft.gpu} options={gpuOptions(devices, t, cpuName)} onChange={(v) => set('gpu', v)} />
         {text('e-ctx', t('f.ctx'), 'ctx', 'number', t('h.ctx'))}
         {text('e-keep', t('f.keep'), 'keep', 'number', `${t('h.keep')} ${t('h.keepEdit')}`)}
         {text('e-max', t('f.maxLoaded'), 'maxLoaded', 'number', t('h.maxLoaded'))}
         {text('e-par', t('f.parallel'), 'parallel', 'number', t('h.parallel'))}
-        <div className="fld fld--note"><label className="fld__label" htmlFor="e-kvq">{t('f.kvq')}</label>
-          <span className="fld__select"><select id="e-kvq" value={draft.kvq} onChange={(e) => set('kvq', e.target.value as Draft['kvq'])}>
-            <option value="f16">{t('opt.f16')}</option><option value="q8_0">q8_0</option><option value="q4_0">q4_0</option>
-          </select><span className="material-icons">expand_more</span></span><span className="fld__note sub">{t('h.kvq')}</span></div>
+        <SelectField id="e-kvq" label={t('f.kvq')} hint={t('h.kvq')} value={draft.kvq} options={kvqOptions(t)} onChange={(v) => set('kvq', v as Draft['kvq'])} />
         {sw('e-flash', t('f.flash'), 'flash', t('h.flash'))}
-      </Group>
-      <Group title={t('det.g.models')}>
+      </FormGroup>
+      <FormGroup title={t('det.g.models')}>
         <div className="fld fld--note"><label className="fld__label" htmlFor="e-path">{t('f.modelsPath')}</label>
           <input id="e-path" className="fld__text fld__text--grow" spellCheck={false} placeholder={t('f.modelsPathPh')} value={draft.modelsPath} onChange={(e) => set('modelsPath', e.target.value)} /><span className="fld__note sub">{t('h.modelsPath')}</span></div>
         <p className="fgroup__note sub">{t('new.modelsHint')}</p>
         <ModelPicker value={draft.allowed} onChange={(v) => set('allowed', v)} />
-      </Group>
-      <Group title={t('det.g.log')}>{sw('e-save', t('f.saveReq'), 'saveReq', t('f.saveReqHint'))}</Group>
+      </FormGroup>
+      <FormGroup title={t('det.g.log')}>{sw('e-save', t('f.saveReq'), 'saveReq', t('f.saveReqHint'))}</FormGroup>
       <p className="sub">{t('det.afterSave')}</p>
     </>
   ) : (
     <>
-      <Group title={t('det.g.basic')}>
+      <FormGroup title={t('det.g.basic')}>
         <Row k={t('f.name')}>{i.name}</Row>
         <Row k={t('f.port')}>{i.port}</Row>
-      </Group>
-      <Group title={t('det.g.access')}>
+      </FormGroup>
+      <FormGroup title={t('det.g.access')}>
         <Row k={t('d.addr')} copy>{addr}</Row>
         <Row k={t('f.lan')}>{on(i.listen === 'lan')}</Row>
         <Row k={t('f.key')} copy>{i.key ? i.key : on(false)}</Row>
         <Row k={t('f.auto')}>{i.auto ? (i.idle ? t('auto.idle', { n: i.idle }) : t('c.on')) : t('c.off')}</Row>
-      </Group>
-      <Group title={t('det.g.perf')}>
+      </FormGroup>
+      <FormGroup title={t('det.g.perf')}>
         <Row k={t('f.device')}>{gpuLabel(i.gpu, devices, t, cpuName)}</Row>
         <Row k={t('f.ctx')}>{fmtCtx(i.ctx)}</Row>
         <Row k={t('f.keep')}>{fmtKeep(i.keep, t) + (i.keep >= 0 && i.loaded.length ? ` · ${expAt(i.loaded[0]?.exp ?? null, i.keep, t)}` : '')}</Row>
@@ -203,14 +193,14 @@ function Details({ view: i }: { view: InstanceView }) {
         <Row k={t('f.parallel')}>{fmtN(i.parallel, t)}</Row>
         <Row k={t('f.kvq')}>{i.kvq}</Row>
         <Row k={t('f.flash')}>{on(i.flash)}</Row>
-      </Group>
-      <Group title={t('det.g.models')}>
+      </FormGroup>
+      <FormGroup title={t('det.g.models')}>
         <Row k={t('f.modelsPath')} copy>{i.modelsPath ?? '-'}</Row>
         <Row k={t('d.allowed')} list copy><Models empty={t('d.allowedAll')} items={allowedItems} /></Row>
         <Row k={t('d.loaded')} list copy><Models empty={t('d.none')} items={i.loaded.map((x) => ({ key: x.name, text: `${x.name} · ${x.gb.toFixed(1)} GB` }))} /></Row>
         {running && <Row k={t('d.avail')} list copy><Models empty={t('d.none')} items={avail.map((x) => ({ key: x.name, text: `${x.name} · ${sizeText(x.size)}` }))} /></Row>}
-      </Group>
-      <Group title={t('det.g.log')}><Row k={t('f.saveReq')}>{on(i.saveRequests)}</Row></Group>
+      </FormGroup>
+      <FormGroup title={t('det.g.log')}><Row k={t('f.saveReq')}>{on(i.saveRequests)}</Row></FormGroup>
     </>
   );
 

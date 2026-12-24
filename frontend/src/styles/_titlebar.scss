@@ -1,21 +1,23 @@
-// titlebar: the desktop shell on macOS has no system title bar; the header of the page takes its place
-// (set by main.tsx as <html data-titlebar="custom">). The header is the drag region of the window, the buttons in it
-// are not, and the left side is left free for the traffic-light buttons.
+// titlebar: the desktop shell has no system title bar; the header of the page takes its place. It is the drag region of the window, the
+// buttons in it are not (set by main.tsx as <html data-titlebar="custom|overlay">).
 
-html[data-titlebar=custom] {
+html:is([data-titlebar=custom],[data-titlebar=overlay]) {
   header {
     -webkit-app-region: drag;
     user-select: none;
   }
 
-  header {
-    padding-left: 88px; // the traffic-light buttons sit at the left end
-    padding-right: 10px; // the buttons on the right sit close to the window's rounded corner, as the traffic lights do
-  }
-
   header button,
   header .btns {
     -webkit-app-region: no-drag;
+  }
+}
+
+// macOS (custom): the left side is left free for the traffic-light buttons
+html[data-titlebar=custom] {
+  header {
+    padding-left: 88px;
+    padding-right: 10px; // the buttons on the right sit close to the window's rounded corner, as the traffic lights do
   }
 
   // the monitor in the main window (a panel, or a page) has the main header above it: nothing of the window's buttons to keep clear of
@@ -24,18 +26,8 @@ html[data-titlebar=custom] {
   }
 }
 
-// Windows: the system draws its three buttons over the right end of the header (titleBarOverlay in electron/main.js). The header is the drag
-// region again and keeps clear of the buttons: the room is what the area for the page (env(titlebar-area-*)) leaves at the right, 138px when
-// the browser does not say.
-html[data-titlebar=overlay] {
-  header {
-    -webkit-app-region: drag;
-    user-select: none;
+// Windows (overlay): the system draws its three buttons over the right end of the header (titleBarOverlay in electron/main.js). The room kept
+// for them is what the area for the page (env(titlebar-area-*)) leaves at the right, 138px when the browser does not say.
+html[data-titlebar=overlay] header {
     padding-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 138px)) + 10px);
-  }
-
-  header button,
-  header .btns {
-    -webkit-app-region: no-drag;
-  }
 }

@@ -1,12 +1,7 @@
-// tabs
+// tabs: the row of buttons at the right of a section's title
+@use 'mixins' as *;
 
-#ltabs,
-#stabs,
-#utabs,
-#ltabs,
-#stabs,
-.tabs,
-#mtabs {
+.tabs {
   margin: 0 8px 0 auto;
   min-width: 0;
   display: flex;
@@ -17,25 +12,27 @@
   > * + * {
     margin-left: 6px;
   }
+
+  button {
+    flex: none;
+
+    // chosen: it stays as if pressed
+    &.on,
+    &.on:hover {
+      background: $btn-active;
+    }
+  }
+
+  // the arrow of the sort order
+  .material-icons {
+    font-size: .875rem;
+    margin: 0 -2px 0 2px;
+    vertical-align: -2px;
+  }
 }
 
-#ltabs button,
-#stabs button,
-#utabs button,
-#ltabs button,
-#stabs button,
-.tabs button,
-#mtabs button {
-  flex: none;
-}
-
-section.off #ltabs,
-section.off #stabs,
-section.off #utabs,
-section.off #ltabs,
-section.off #stabs,
-section.off .tabs,
-section.off #mtabs {
+// a collapsed section's tabs slide out
+section.off .tabs {
   opacity: 0;
   transform: translateX(32px);
   visibility: hidden;
@@ -43,93 +40,18 @@ section.off #mtabs {
   transition: opacity .25s ease,transform .25s ease,visibility 0s .25s;
 }
 
-:where(main,
-dialog) button.on:not(.primary),
-:where(main,
-dialog) button.on:not(.primary):hover {
-  background: var(--ba);
-}
-
-main #ltabs,
-main #stabs,
-main #utabs,
-main #ltabs,
-main #stabs,
-main .tabs,
-main #mtabs {
-  --surf: var(--bg);
-}
-
-main #ltabs button,
-main #stabs button,
-main #utabs button,
-main #ltabs button,
-main #stabs button,
-main .tabs button,
-main #mtabs button {
+// the icon buttons beside the tabs (the log's copy and clear) look like the tab buttons
+main .sh__tools .ibtn {
   background: var(--btn);
-}
+  border: 1px solid var(--line);
+  color: inherit;
 
-main #ltabs button:hover,
-main #stabs button:hover,
-main #utabs button:hover,
-main #ltabs button:hover,
-main #stabs button:hover,
-main .tabs button:hover,
-main #mtabs button:hover {
-  background: light-dark(#cbcbcb,color-mix(in srgb,var(--btn) 50%,var(--surf)));
-}
-
-main #ltabs button:active,
-main #ltabs button.on,
-main #ltabs button.on:hover,
-main #stabs button:active,
-main #stabs button.on,
-main #stabs button.on:hover,
-main #utabs button:active,
-main #utabs button.on,
-main #utabs button.on:hover,
-main #ltabs button:active,
-main #ltabs button.on,
-main #ltabs button.on:hover,
-main #stabs button:active,
-main #stabs button.on,
-main #stabs button.on:hover,
-main .tabs button:active,
-main #mtabs button:active,
-main .tabs button.on,
-main #mtabs button.on,
-main .tabs button.on:hover,
-main #mtabs button.on:hover {
-  background: light-dark(#bcbcbc,color-mix(in srgb,var(--btn) 25%,var(--surf)));
-}
-
-// the icon buttons beside the main page's tabs (the log's copy and clear) take the tab buttons' colours
-main .sh__tools {
-  --surf: var(--bg);
-
-  .ibtn {
-    background: var(--btn);
-    border: 1px solid var(--line);
+  &:hover:not(:disabled) {
+    background: $btn-hover;
     color: inherit;
-
-    &:hover:not(:disabled) {
-      background: light-dark(#cbcbcb,color-mix(in srgb,var(--btn) 50%,var(--surf)));
-      color: inherit;
-    }
-
-    &:active:not(:disabled) {
-      background: light-dark(#bcbcbc,color-mix(in srgb,var(--btn) 25%,var(--surf)));
-    }
   }
-}
 
-#stabs .material-icons {
-  font-size: .875rem;
-  margin: 0 -2px 0 2px;
-  vertical-align: -2px;
-}
-
-.sb:only-child {
-  grid-column: 1/-1;
+  &:active:not(:disabled) {
+    background: $btn-active;
+  }
 }

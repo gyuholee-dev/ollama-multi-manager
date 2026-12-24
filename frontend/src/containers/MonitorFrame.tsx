@@ -13,7 +13,7 @@ export function MonitorFrame({ id, view, ready, removed, buttons, embedded = fal
   const note = (text?: string) => (
     <div id="det" className={cls}>
       <header className="mwh"><h1 /><div className="btns">{buttons}</div></header> {/* (no title until the instance is known: the app's name would flash before its name) */}
-      {text && <div id="boot" role="status">{text}</div>}
+      {text && <div id="boot" className="boot" role="status">{text}</div>}
     </div>
   );
   if (!ready) return note(); // (no loading message for now: the header alone, until the instance is known)

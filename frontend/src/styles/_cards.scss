@@ -1,6 +1,6 @@
 // cards
 
-#grid {
+.grid {
   display: grid;
   grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
   gap: 12px;
@@ -9,15 +9,6 @@
 .top>.ti {
   font-size: 1rem;
   font-weight: 500;
-}
-
-.spread {
-  display: flex;
-  justify-content: space-between;
-
-  > * + * {
-    margin-left: 8px;
-  }
 }
 
 .top>.ti.named {
@@ -38,44 +29,6 @@
   color: var(--sub);
 }
 
-.top>.ti.tag {
-  font-size: .875rem;
-  font-weight: 400;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cp {
-  flex: none;
-  color: var(--accent);
-  font-size: .75rem;
-}
-
-.addr {
-  display: flex;
-  width: fit-content;
-  cursor: pointer;
-  margin: -2px -6px;
-  padding: 2px 6px;
-  border-radius: 8px;
-  transition: background-color .1s;
-
-  > * + * {
-    margin-left: 6px;
-  }
-
-  &:hover {
-    background: var(--ghost-hover);
-  }
-
-  &:active,
-  &.pressed {
-    background: var(--ghost-active);
-  }
-}
-
 .card {
   --fill-hover: light-dark(var(--ghost-hover),color-mix(in srgb,var(--card) 86%,var(--text))); // lighter than the card itself
   background: var(--card);
@@ -93,59 +46,9 @@
   }
 }
 
-.mc {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  height: 102px;
-  margin: 0 0 10px;
-  padding: 14px;
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.mg>.ti {
-  margin-bottom: 10px;
-}
-
-.mc .mi {
-  flex: 1;
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  min-height: 0;
-}
-
-.mc .btns {
-  margin-top: 6px;
-}
-
-#boot {
+.boot {
   flex: 1;
   text-align: center;
   color: var(--sub);
   padding: 48px 0;
-}
-
-.dl {
-  width: 100%;
-  height: 5px;
-  border-radius: 5px;
-  background: var(--bg);
-  overflow: hidden;
-  margin: 0 2px;
-
-  i {
-    display: block;
-    height: 100%;
-    border-radius: 2px;
-    background: var(--accent);
-    transition: width .2s;
-  }
-
-  &.off i {
-    background: light-dark(#9a9a9a,#6a6a6a);
-  }
 }

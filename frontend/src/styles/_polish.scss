@@ -7,11 +7,13 @@
 
 // Windows and Linux (macOS draws its own thin bars): the bar as `thin` draws it, without the arrows at its ends. Arrows can only be taken
 // off a bar that is styled by hand, and scrollbar-width and scrollbar-color would take over from these rules, so they are turned off here.
+// (:where keeps the reset weightless, so that a scrolling box with its own scrollbar-width — the tabs — still has its say)
+:where(html:is([data-platform=win],[data-platform=linux])) * {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
 html:is([data-platform=win],[data-platform=linux]) {
-  * {
-    scrollbar-width: auto;
-    scrollbar-color: auto;
-  }
 
   ::-webkit-scrollbar {
     width: 10px;

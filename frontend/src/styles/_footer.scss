@@ -29,14 +29,14 @@ footer {
   }
 }
 
-#status {
+.status {
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-#ver {
+.ver {
   flex: none;
   display: inline-flex;
   align-items: center;

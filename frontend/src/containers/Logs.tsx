@@ -34,7 +34,7 @@ export function Logs() {
 
   const label = (name: string) => (name === 'all' ? t('log.all') : name === 'app' ? t('log.app') : name);
   const tabs = (
-    <div id="ltabs">
+    <div id="ltabs" className="tabs">
       {['all', ...sources].map((name) => (
         <button key={name} className={`small${name === active ? ' on' : ''}`} onClick={() => setFilter(name)}>{label(name)}</button>
       ))}
@@ -44,7 +44,7 @@ export function Logs() {
   return (
     <Section id="logs" tabs={tabs} tools={<><CopyButton text={() => text} disabled={!text} /><ClearButton onClear={() => clear(active)} disabled={!text} /></>}>
       {/* a line is an element of its own: a selection in it survives new lines (and is what the shell's "Copy" menu takes) */}
-      <div id="lbox"><div id="logs" ref={box} data-copy-area="">{shown.map((l) => <div className="logl" key={l.id}>{lineText(l)}</div>)}</div></div>
+      <div id="lbox" className="lbox"><div id="logs" className="logs" ref={box} data-copy-area="">{shown.map((l) => <div className="logl" key={l.id}>{lineText(l)}</div>)}</div></div>
     </Section>
   );
 }

@@ -7,16 +7,6 @@
   margin-bottom: 6px;
 }
 
-.material-icons {
-  font-size: 1rem;
-  line-height: 1;
-  user-select: none;
-}
-
-.tog .material-icons {
-  font-size: 1rem;
-}
-
 .badge .material-icons {
   margin-right: 4px;
   font-size: .75rem;
@@ -50,14 +40,6 @@
   font-size: .75rem;
 }
 
-.btns {
-  display: flex;
-
-  > * + * {
-    margin-left: 6px;
-  }
-}
-
 .model > span:first-child {
   min-width: 0;
   overflow: hidden;
@@ -68,9 +50,4 @@
 .model > .sub {
   flex: none;
   white-space: nowrap;
-}
-
-// the model name field above the list in the models window
-.mdl-add {
-  padding: 16px 0 10px;
 }

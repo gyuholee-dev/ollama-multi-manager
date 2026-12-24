@@ -158,10 +158,6 @@
       width: fit-content;
       margin: 0 0 6px;
     }
-
-    &:last-child {
-      padding-bottom: 0;
-    }
   }
 
   // plain text where a control would be (nothing to edit now)
@@ -239,32 +235,58 @@
   }
 }
 
-// the first field of a folded card sits at its top edge, a stack has its own spacing
-.fold__card > .fld--stack:first-child {
+// an item whose value is several lines (the models in the details): the label stays beside the first one
+.fld--list {
+  align-items: flex-start;
+
+  .fld__label {
+    display: flex;
+    align-items: center;
+    min-height: calc(var(--row-h) - 1px); // one row (1px of it is the hairline)
+  }
+
+  .ml {
+    padding: var(--row-trim) 0; // its first line level with the label
+  }
+}
+
+// ---- the ends of a group
+// A row has some empty room above and below what it shows (its text is centred in the one-row height). At the ends of a surface that
+// room is pulled in, so the gap to the edge looks the same as at the sides. Each kind of row only says how much room it has:
+//   --trim-top / --trim-bottom   the empty room above and below
+.fld,
+.fold {
+  --trim-top: var(--row-trim);
+  --trim-bottom: var(--row-trim);
+}
+
+// a row with a note: its label is 30px high (not the row's), and the note's text is the last thing
+.fld--note {
+  --trim-top: calc(var(--row-trim) - (var(--row-h) - 1px - 30px) / 2);
+  --trim-bottom: 0px;
+}
+
+// a stacked field or a row with a button has nothing to pull in
+.fld--stack,
+.fld--btn {
+  --trim-top: 0px;
+  --trim-bottom: 0px;
+}
+
+// (a group starts with its head, so only a folded card has a row at its top)
+.fold__card > .fld:first-child {
+  margin-top: calc(var(--trim-top) * -1);
   padding-top: 0;
 }
 
-// and so does a row with a note: without its padding, and with the empty half of its 30px label pulled in
-.fold__card > .fld--note:first-child {
-  margin-top: calc(var(--row-trim) * -1 + (var(--row-h) - 1px - 30px) / 2);
-  padding-top: 0;
+.fgroup > :is(.fld, .fold):last-child,
+.fold__card > .fld:last-child {
+  margin-bottom: calc(var(--trim-bottom) * -1);
 }
 
-// A row's text is centred in its one-row height, which leaves an empty half above and below. At the ends of a group
-// that empty space is pulled in, so the gap to the surface's edge is the same as at the other side of the text.
-.fgroup > :is(.fld, .fold):last-child:not(.fld--stack, .fld--note, .fld--btn),
-.fold__card > .fld:last-child:not(.fld--stack, .fld--note, .fld--btn) {
-  margin-bottom: calc(var(--row-trim) * -1);
-}
-
-// a row with a note at the end of a group: the note's text is the last thing, so no padding below it
-.fgroup > .fld--note:last-child,
-.fold__card > .fld--note:last-child {
+.fld--note:last-child,
+.fld--stack:last-child {
   padding-bottom: 0;
-}
-
-.fold__card > .fld:first-child:not(.fld--stack, .fld--note, .fld--btn) {
-  margin-top: calc(var(--row-trim) * -1);
 }
 
 // ---- a slider

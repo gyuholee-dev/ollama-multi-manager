@@ -5,6 +5,7 @@ interface Props {
   id: string;
   onClose: () => void;
   children: ReactNode;
+  className?: string;
   'data-k'?: string;
   'aria-live'?: 'assertive';
   /** Closing by Escape or a click on the backdrop is held back while `allow()` is false (unsaved changes); `blocked()` then asks the user what to do. */

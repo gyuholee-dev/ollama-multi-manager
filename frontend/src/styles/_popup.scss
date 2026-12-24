@@ -1,6 +1,6 @@
 // popup
 
-#pop {
+dialog.popup {
   width: 420px;
   padding: 20px;
 
@@ -46,11 +46,9 @@
   }
 
   h3 {
-    position: static;
     margin: 0 0 6px;
     padding: 0;
     line-height: 24px;
-    background: none;
     font-size: 1rem;
   }
 
