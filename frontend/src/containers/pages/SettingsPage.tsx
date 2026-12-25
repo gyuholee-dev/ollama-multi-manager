@@ -113,11 +113,11 @@ export function SettingsPage() {
               onChange={(e) => setPw(e.target.value)} onBlur={() => void savePw()} onKeyDown={(e) => { if (e.key === 'Enter') void savePw(); }} />
             <span className="fld__note sub">{t('set.extPwHint')}</span></div>
           <div className="fld fld--note"><label className="fld__label" htmlFor="mxt">{t('set.mxToken')}</label>
-            <input id="mxt" className="fld__text fld__text--grow" type="text" autoComplete="off" spellCheck={false} value={token} placeholder={t('set.extPwUnset')}
+            <span className="fld__group fld__group--rest"><input id="mxt" className="fld__text" type="text" autoComplete="off" spellCheck={false} value={token} placeholder={t('set.extPwUnset')}
               onChange={(e) => setToken(e.target.value)} onBlur={() => void saveToken()} onKeyDown={(e) => { if (e.key === 'Enter') void saveToken(); }} />
             {token
               ? <CopyInline done={tokenDone} onClick={() => void copyToken()} />
-              : <KeyInline done={tokenDone} onClick={() => void generateToken()} />}
+              : <KeyInline done={tokenDone} onClick={() => void generateToken()} />}</span>
             <span className="fld__note sub">{t('set.mxTokenHint')}</span></div>
           <div className="fld"><label className="fld__label" htmlFor={address ? 'maddr' : undefined}>{t('set.extAddr')}</label>
             {address ? (
@@ -134,11 +134,11 @@ export function SettingsPage() {
             <input id="mcpport" className="fld__text" type="number" min={1024} max={65535} value={cfg.mcpPort} onChange={(e) => edit({ mcpPort: +e.target.value })}
               onBlur={() => void commitSetting('mcpPort')} onKeyDown={onEnter('mcpPort')} /></div>
           <div className="fld fld--note"><label className="fld__label" htmlFor="mcptoken">{t('set.mcpToken')}</label>
-            <input id="mcptoken" className="fld__text fld__text--grow" type="text" autoComplete="off" spellCheck={false} value={mcpToken} placeholder={t('set.extPwUnset')}
+            <span className="fld__group fld__group--rest"><input id="mcptoken" className="fld__text" type="text" autoComplete="off" spellCheck={false} value={mcpToken} placeholder={t('set.extPwUnset')}
               onChange={(e) => setMcpToken(e.target.value)} onBlur={() => void saveMcpToken()} onKeyDown={(e) => { if (e.key === 'Enter') void saveMcpToken(); }} />
             {mcpToken
               ? <CopyInline done={mcpDone} onClick={() => void copyText(mcpToken).then((ok) => { if (ok) flashMcp(); })} />
-              : <KeyInline done={mcpDone} onClick={() => void generateMcpToken()} />}
+              : <KeyInline done={mcpDone} onClick={() => void generateMcpToken()} />}</span>
             <span className="fld__note sub">{t('set.mcpTokenHint')}</span></div>
           <div className="fld"><label className="fld__label" htmlFor={mcpAddress ? 'mcpaddr' : undefined}>{t('set.mcpAddr')}</label>
             {mcpAddress ? (

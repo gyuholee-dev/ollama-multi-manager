@@ -150,8 +150,8 @@ function Details({ view: i }: { view: InstanceView }) {
         <Row k={t('d.addr')} copy>{addr}</Row>
         {sw('e-lan', t('f.lan'), 'lan', t('h.lan'))}
         <div className="fld fld--note"><label className="fld__label" htmlFor="e-key">{t('f.key')}</label>
-          <input id="e-key" className="fld__text fld__text--grow" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={draft.key} onChange={(e) => set('key', e.target.value)} />
-          <KeyInline onClick={() => set('key', randomKey())} /><span className="fld__note sub">{t('h.key')}</span></div>
+          <span className="fld__group fld__group--rest"><input id="e-key" className="fld__text" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={draft.key} onChange={(e) => set('key', e.target.value)} />
+          <KeyInline onClick={() => set('key', randomKey())} /></span><span className="fld__note sub">{t('h.key')}</span></div>
         {sw('e-auto', t('f.auto'), 'auto', t('h.auto'))}
         {draft.auto && text('e-idle', t('f.idle'), 'idle', 'number', t('h.idle'))}
       </FormGroup>
@@ -166,7 +166,7 @@ function Details({ view: i }: { view: InstanceView }) {
       </FormGroup>
       <FormGroup title={t('det.g.models')}>
         <div className="fld fld--note"><label className="fld__label" htmlFor="e-path">{t('f.modelsPath')}</label>
-          <input id="e-path" className="fld__text fld__text--grow" spellCheck={false} placeholder={t('f.modelsPathPh')} value={draft.modelsPath} onChange={(e) => set('modelsPath', e.target.value)} /><span className="fld__note sub">{t('h.modelsPath')}</span></div>
+          <span className="fld__group fld__group--rest"><input id="e-path" className="fld__text" spellCheck={false} placeholder={t('f.modelsPathPh')} value={draft.modelsPath} onChange={(e) => set('modelsPath', e.target.value)} /></span><span className="fld__note sub">{t('h.modelsPath')}</span></div>
         <p className="fgroup__note sub">{t('new.modelsHint')}</p>
         <ModelPicker value={draft.allowed} onChange={(v) => set('allowed', v)} />
       </FormGroup>

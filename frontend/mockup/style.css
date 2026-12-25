@@ -78,13 +78,16 @@ a {
   color: var(--placeholder);
 }
 
-:where(button, input, select, textarea, a) {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  transition: var(--ring-fade);
+:where(*) {
+  outline: none;
 }
 
-:where(button, input, select, textarea, a):focus-visible {
+:where(textarea, input:not([type=checkbox], [type=radio], [type=range])) {
+  outline: 2px solid transparent;
+  outline-offset: -1px;
+  transition: var(--ring-fade);
+}
+:where(textarea, input:not([type=checkbox], [type=radio], [type=range])):focus-visible {
   outline-color: var(--accent);
 }
 
@@ -384,7 +387,7 @@ input.sw {
   background: var(--field);
   position: relative;
   cursor: pointer;
-  transition: background-color 0.15s, var(--ring-fade);
+  transition: background-color 0.15s;
 }
 input.sw::after {
   content: "";
@@ -404,10 +407,6 @@ input.sw:checked {
 input.sw:checked::after {
   transform: translateX(14px);
   background: #fff;
-}
-input.sw:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
 }
 
 .box {
@@ -588,6 +587,14 @@ dialog .box .card,
   display: flex;
   align-items: center;
 }
+.fld__group--rest {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-end;
+}
+.fld__group--rest .fld__text {
+  flex: 0 1 auto;
+}
 .fld__label {
   flex-grow: 0;
   flex-shrink: 1;
@@ -613,11 +620,6 @@ dialog .box .card,
   background: var(--field);
   box-shadow: 0 0 0 3px var(--field);
 }
-.fld__text--grow {
-  flex: 1;
-  min-width: 0;
-  field-sizing: fixed;
-}
 .fld__select {
   position: relative;
   flex: none;
@@ -632,14 +634,12 @@ dialog .box .card,
   text-align: right;
   text-align-last: right;
   cursor: pointer;
-  outline-offset: 0;
-  transition: background-color 0.2s, var(--ring-fade);
+  transition: background-color 0.2s;
 }
 .fld__select select:hover {
   background: var(--fill-hover);
 }
 .fld__select select:focus-visible {
-  outline-color: var(--accent);
   background: var(--field);
 }
 .fld__select .material-icons {
@@ -679,7 +679,6 @@ dialog .box .card,
 .fld__box {
   width: 100%;
   background: var(--field);
-  outline-offset: -1px;
 }
 .fld__head {
   display: flex;
@@ -705,7 +704,7 @@ dialog .box .card,
   border-radius: 8px;
   background: none;
   color: inherit;
-  transition: background-color 0.2s, var(--ring-fade);
+  transition: background-color 0.2s;
 }
 .inline:hover, .inline:active {
   background: var(--fill-hover);
@@ -786,9 +785,6 @@ dialog .box .card,
   cursor: pointer;
   --p: 0%;
 }
-.rg:focus {
-  outline: 0;
-}
 .rg::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
@@ -859,9 +855,6 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
   color: var(--sub);
   transform: rotate(180deg);
   transition: transform 0.25s ease;
-}
-.fold__check:focus-visible + .fold__icon {
-  outline: 2px solid var(--accent);
 }
 .fold__panel {
   display: grid;
@@ -1510,6 +1503,7 @@ dialog:not(#pop) .dbody,
   background: var(--card);
   border-radius: 12px;
   padding: 14px;
+  position: relative;
 }
 
 .logl {
@@ -1572,6 +1566,7 @@ dialog:not(#pop) .dbody,
 
 .logs {
   height: 200px;
+  border-radius: 8px;
 }
 
 .ilog {
@@ -1679,6 +1674,72 @@ dialog:not(#pop) .dbody,
   color: var(--text);
 }
 
+.logsearch {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 16px;
+  display: flex;
+  width: 240px;
+  align-items: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.logsearch > .material-icons {
+  position: absolute;
+  left: 8px;
+  font-size: 1rem;
+  color: var(--sub);
+  pointer-events: none;
+}
+.logsearch input {
+  width: 100%;
+  height: 28px;
+  padding: 0 30px;
+  font-size: 0.875rem;
+  background: var(--field);
+}
+.logsearch .ibtn {
+  position: absolute;
+  right: 0;
+}
+.logsearch .ibtn:hover:not(:disabled), .logsearch .ibtn:active:not(:disabled) {
+  background: none;
+  color: light-dark(#000, #fff);
+}
+.logsearch[hidden] {
+  display: none;
+}
+
+::highlight(log-search) {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: var(--text);
+}
+
+.hsel {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+.hsel select {
+  appearance: none;
+  height: 28px;
+  align-items: center;
+  line-height: 1;
+  padding: 0 26px 0 10px;
+  font-size: 0.875rem;
+  background: var(--btn);
+  cursor: pointer;
+  max-width: 140px;
+  white-space: nowrap;
+}
+.hsel .material-icons {
+  position: absolute;
+  right: 6px;
+  pointer-events: none;
+}
+
 .sh__tools,
 .fold__tools,
 .mpart__tools {
@@ -1689,6 +1750,13 @@ dialog:not(#pop) .dbody,
 .fold__tools > * + *,
 .mpart__tools > * + * {
   margin-left: 4px;
+}
+
+.sh__tools--fill {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+  margin-left: 12px;
 }
 
 .sh__tools {
@@ -1882,16 +1950,16 @@ section.off .tabs {
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
 }
 
-main .sh__tools .ibtn {
+main .sh__tools > .ibtn {
   background: var(--btn);
   border: 1px solid var(--line);
   color: inherit;
 }
-main .sh__tools .ibtn:hover:not(:disabled) {
+main .sh__tools > .ibtn:hover:not(:disabled) {
   background: light-dark(#cbcbcb, color-mix(in srgb, var(--btn) 50%, var(--surf)));
   color: inherit;
 }
-main .sh__tools .ibtn[aria-pressed=true], main .sh__tools .ibtn:active:not(:disabled) {
+main .sh__tools > .ibtn[aria-pressed=true], main .sh__tools > .ibtn:active:not(:disabled) {
   background: light-dark(#bcbcbc, color-mix(in srgb, var(--btn) 25%, var(--surf)));
 }
 
@@ -2118,13 +2186,13 @@ html[data-titlebar=overlay] header {
 }
 
 @supports (appearance: base-select) {
-  .fld__select select, .fld__select select::picker(select) {
+  :is(.fld__select, .hsel) select, :is(.fld__select, .hsel) select::picker(select) {
     appearance: base-select;
   }
-  .fld__select select::picker-icon {
+  :is(.fld__select, .hsel) select::picker-icon {
     display: none;
   }
-  .fld__select select::picker(select) {
+  :is(.fld__select, .hsel) select::picker(select) {
     position-area: block-end span-inline-start;
     margin: 4px 0 0;
     padding: 4px;
@@ -2134,20 +2202,20 @@ html[data-titlebar=overlay] header {
     color: var(--text);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   }
-  .fld__select select option {
+  :is(.fld__select, .hsel) select option {
     padding: 6px 12px;
     border-radius: 6px;
     text-align: left;
     text-align-last: left;
     cursor: pointer;
   }
-  .fld__select select option:hover, .fld__select select option:focus-visible {
+  :is(.fld__select, .hsel) select option:hover, :is(.fld__select, .hsel) select option:focus-visible {
     background: var(--fill-hover);
   }
-  .fld__select select option:checked {
+  :is(.fld__select, .hsel) select option:checked {
     color: var(--accent);
   }
-  .fld__select select option::checkmark {
+  :is(.fld__select, .hsel) select option::checkmark {
     display: none;
   }
 }

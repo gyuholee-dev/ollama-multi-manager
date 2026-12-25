@@ -14,11 +14,13 @@ interface Props {
   tabs?: ReactNode;
   /** Icon buttons at the right end of the header, between the tabs and the collapse button (hidden with the tabs while the section is collapsed). */
   tools?: ReactNode;
+  /** The tools take all the room beside the title. */
+  fill?: boolean;
   children: ReactNode;
 }
 
 /** A collapsible block of the page: title, optional tab buttons, and a collapse button. */
-export function Section({ id, title, hint: about, tabs, tools, children }: Props) {
+export function Section({ id, title, hint: about, tabs, tools, fill, children }: Props) {
   const t = useT();
   const collapsed = useUiStore((s) => s.collapsed.includes(id));
   const toggle = useUiStore((s) => s.toggleSection);
@@ -29,7 +31,7 @@ export function Section({ id, title, hint: about, tabs, tools, children }: Props
       <div className="sh">
         <h3>{about ? <Tip text={about} focusable>{name}</Tip> : name}</h3>
         {tabs}
-        {tools && <div className="sh__tools">{tools}</div>}
+        {tools && <div className={fill ? 'sh__tools sh__tools--fill' : 'sh__tools'}>{tools}</div>}
         <button className="tog" title={hint} aria-label={`${name} ${hint}`} onClick={() => toggle(id)}>
           <Icon name="expand_more" />
         </button>

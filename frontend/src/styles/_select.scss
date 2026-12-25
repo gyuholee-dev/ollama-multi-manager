@@ -3,7 +3,7 @@
 // (appearance: base-select) lets the list be styled like the rest of the page. A browser without it keeps its own list.
 
 @supports (appearance: base-select) {
-  .fld__select select {
+  :is(.fld__select,.hsel) select {
     &,
     &::picker(select) {
       appearance: base-select;

@@ -43,10 +43,6 @@
     transition: transform .25s ease;
   }
 
-  &__check:focus-visible + &__icon {
-    outline: 2px solid var(--accent);
-  }
-
   &__panel {
     display: grid;
     grid-template-rows: 1fr;

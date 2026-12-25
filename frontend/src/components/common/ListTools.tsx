@@ -17,7 +17,7 @@ export function CopyButton({ text, disabled }: { text: () => string; disabled?: 
     timer.current = window.setTimeout(() => setDone(false), 1500);
   };
   const label = done ? t('btn.copied') : t('btn.copy');
-  return <button type="button" className="ibtn" title={label} aria-label={label} disabled={disabled} onClick={() => void copy()}><Icon name={done ? 'check' : 'content_copy'} /></button>;
+  return <button type="button" className="ibtn" data-tip={label} aria-label={label} disabled={disabled} onClick={() => void copy()}><Icon name={done ? 'check' : 'content_copy'} /></button>;
 }
 
 /** Empties what a list shows (the stored record stays: see the stores). */

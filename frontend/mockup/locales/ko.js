@@ -32,6 +32,9 @@
 
   'log.all': '전체', 'log.app': '앱',
   'log.wrap': '줄바꿈',
+  'log.source': '출처', 'log.allSources': '모든 출처', 'log.closeSearch': '검색 닫기',
+  'log.search': '검색', 'log.noMatch': '조건에 맞는 로그가 없습니다.', 'log.kind': '종류',
+  'log.kind.all': '모든 종류', 'log.kind.error': '오류', 'log.kind.warn': '경고', 'log.kind.request': '요청', 'log.kind.info': '정보',
   'ext.name': '기본 인스턴스', 'ext.managed': '외부 관리',
   'card.none': '로드된 모델 없음', 'card.line': '포트 {port} · 컨텍스트 {ctx} · {mem} {gb}',
 

@@ -130,10 +130,10 @@ function Form({ port: firstPort }: { port: number }) {
             <SwitchField id="lan" label={t('f.lan')} hint={t('h.lan')} checked={lan} onChange={setLan} />
             <SwitchField id="sr" label={t('f.saveReq')} hint={t('f.saveReqHint')} checked={saveReq} onChange={setSaveReq} />
             <div className="fld fld--note"><label className="fld__label" htmlFor="ak">{t('f.key')}</label>
-              <input id="ak" className="fld__text fld__text--grow" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={key} onChange={(e) => setKey(e.target.value)} />
+              <span className="fld__group fld__group--rest"><input id="ak" className="fld__text" autoComplete="off" spellCheck={false} placeholder={t('f.keyPh')} value={key} onChange={(e) => setKey(e.target.value)} />
               {key
                 ? <CopyInline done={keyDone} onClick={() => void copyKey()} />
-                : <KeyInline done={keyDone} onClick={() => void generateKey()} />}
+                : <KeyInline done={keyDone} onClick={() => void generateKey()} />}</span>
             <span className="fld__note sub">{t('h.key')}</span></div>
           </Fold>
         </div>

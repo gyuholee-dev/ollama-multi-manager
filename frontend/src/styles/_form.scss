@@ -41,7 +41,7 @@
 .fld {
   display: flex;
   align-items: center;
-  justify-content: space-between; // the label at the left end, the control at the right end (an input with a button after it goes in a .fld__group; one that fills the row is .fld__text--grow)
+  justify-content: space-between; // the label at the left end, the control at the right end (an input with a button after it goes in a .fld__group; a long value goes in a .fld__group--rest)
   min-height: var(--row-h);
 
   &:not(:last-child) {
@@ -52,6 +52,18 @@
   &__group {
     display: flex;
     align-items: center;
+
+    // for a long value (a key, a token, a path): the group takes what the label leaves, at its right end; the input is as wide
+    // as its value and gives way only when the row runs out of room
+    &--rest {
+      flex: 1 1 0;
+      min-width: 0;
+      justify-content: flex-end;
+
+      .fld__text {
+        flex: 0 1 auto;
+      }
+    }
   }
 
   &__label {
@@ -82,13 +94,6 @@
       background: var(--field);
       box-shadow: 0 0 0 3px var(--field);
     }
-
-    // the one that fills the row (the name of a new instance)
-    &--grow {
-      flex: 1;
-      min-width: 0;
-      field-sizing: fixed;
-    }
   }
 
   // a select: no box either; it shows a fill under the pointer
@@ -106,8 +111,7 @@
       text-align: right;
       text-align-last: right;
       cursor: pointer;
-      outline-offset: 0; // hugs the select's own box
-      transition: background-color .2s,var(--ring-fade);
+      transition: background-color .2s;
 
       &:hover {
         background: var(--fill-hover);
@@ -115,7 +119,6 @@
 
       // focused it has the fill of an input being edited
       &:focus-visible {
-        outline-color: var(--accent);
         background: var(--field);
       }
     }
@@ -169,7 +172,6 @@
   &__box {
     width: 100%;
     background: var(--field);
-    outline-offset: -1px; // the ring takes the place of the box's own border (a ring floating outside it would look like two)
   }
 
   // a slider: its label and value on one line, the slider below
@@ -201,7 +203,7 @@
   border-radius: 8px;
   background: none;
   color: inherit; // (a link used as an icon button is not link-coloured)
-  transition: background-color .2s,var(--ring-fade);
+  transition: background-color .2s;
 
   &:hover,
   &:active {
@@ -304,10 +306,6 @@
   accent-color: var(--accent);
   cursor: pointer;
   --p: 0%;
-
-  &:focus {
-    outline: 0;
-  }
 
   &::-webkit-slider-runnable-track {
     height: 4px;

@@ -12,17 +12,22 @@ a {
   color: var(--placeholder);
 }
 
-// one focus ring everywhere, in the accent colour (the browser's own ring takes the system's accent, which is another colour)
-// (:where keeps it weightless, so a control that needs another offset or none just says so)
-// The ring is there all the time, transparent, so that it can fade in; a control with a transition of its own adds var(--ring-fade) to it.
-:where(button, input, select, textarea, a) {
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  transition: var(--ring-fade);
+// No focus ring anywhere (the browser's own one included), except on what is typed into.
+// There the ring sits right on the box, over its own border, in the accent colour. It is there all the time, transparent,
+// so that it can fade in; an input with a transition of its own adds var(--ring-fade) to it.
+// (:where keeps both weightless, so a control that needs another offset just says so)
+:where(*) {
+  outline: none;
 }
 
-:where(button, input, select, textarea, a):focus-visible {
-  outline-color: var(--accent);
+:where(textarea, input:not([type=checkbox], [type=radio], [type=range])) {
+  outline: 2px solid transparent;
+  outline-offset: -1px;
+  transition: var(--ring-fade);
+
+  &:focus-visible {
+    outline-color: var(--accent);
+  }
 }
 
 body {

@@ -41,7 +41,7 @@ section.off .tabs {
 }
 
 // the icon buttons beside the tabs (the log's copy and clear) look like the tab buttons
-main .sh__tools .ibtn {
+main .sh__tools > .ibtn {
   background: var(--btn);
   border: 1px solid var(--line);
   color: inherit;

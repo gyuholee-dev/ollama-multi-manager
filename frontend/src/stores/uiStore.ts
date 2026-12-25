@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { SortKey } from '@/lib/derive';
+import type { LogKind } from '@/lib/logKind';
 
 export type SectionId = 'sum' | 'mon' | 'inst' | 'logs' | 'imModels' | 'imState' | 'imRes' | 'imLog'; // (the last four: the sections of the monitor window)
 
@@ -11,6 +12,8 @@ interface UiState {
   frozen: boolean; // developer aid: pushed updates are held back
   status: string; // footer text
   logFilter: string; // 'all', 'app' or an instance's name
+  logKind: LogKind | 'all';
+  logQuery: string;
 
   // preferences (kept in the browser)
   sortKey: SortKey;
@@ -30,6 +33,8 @@ interface UiState {
   setStatus: (text: string) => void;
   setLogFilter: (name: string) => void;
   toggleLogWrap: () => void;
+  setLogKind: (kind: LogKind | 'all') => void;
+  setLogQuery: (query: string) => void;
   sortBy: (key: SortKey) => void;
   toggleSum: (id: string) => void;
   toggleMon: (id: string) => void;
@@ -50,6 +55,8 @@ export const useUiStore = create<UiState>()(
       frozen: false,
       status: '',
       logFilter: 'all',
+      logKind: 'all',
+      logQuery: '',
 
       sortKey: 'name',
       sortDir: 1,
@@ -68,6 +75,8 @@ export const useUiStore = create<UiState>()(
       setStatus: (status) => set({ status }),
       setLogFilter: (logFilter) => set({ logFilter }),
       toggleLogWrap: () => set({ logWrap: !get().logWrap }),
+      setLogKind: (kind) => set({ logKind: kind }),
+      setLogQuery: (logQuery) => set({ logQuery }),
       sortBy: (key) => {
         const { sortKey, sortDir } = get();
         set(sortKey === key ? { sortDir: (-sortDir) as 1 | -1 } : { sortKey: key, sortDir: 1 });
