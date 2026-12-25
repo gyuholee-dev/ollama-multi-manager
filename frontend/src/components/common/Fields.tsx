@@ -41,7 +41,7 @@ const look = (done: boolean) => (done ? 'inline inline--done' : 'inline');
 
 export function CopyInline({ done, onClick }: { done: boolean; onClick: () => void }) {
   const t = useT();
-  return <button type="button" className={look(done)} aria-label={t('btn.copy')} title={done ? t('btn.copied') : t('btn.copy')} onClick={onClick}><Icon name={done ? 'check' : 'content_copy'} /></button>;
+  return <button type="button" className={look(done)} aria-label={t('btn.copy')} onClick={onClick}><Icon name={done ? 'check' : 'content_copy'} /></button>;
 }
 
 export function KeyInline({ done = false, onClick }: { done?: boolean; onClick: () => void }) {

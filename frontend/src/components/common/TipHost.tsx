@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 
+/** How long the pointer (or the focus) stays on an element before its tooltip shows, in ms. */
+const DELAY = 500;
+
 /** The text to show for an element, or nothing: `data-tip-collapsed` asks for it only while the element's own label is hidden (a narrow window). */
 function tipOf(el: HTMLElement): string {
   const label = el.hasAttribute('data-tip-collapsed') ? el.querySelector<HTMLElement>('span:not(.material-icons)') : null;
@@ -17,12 +20,11 @@ export function TipHost() {
     const el = box.current;
     if (!el) return;
     let at: HTMLElement | null = null;
-    const hide = () => { at = null; if (el.matches(':popover-open')) el.hidePopover(); };
+    let timer = 0;
+    const hide = () => { window.clearTimeout(timer); at = null; if (el.matches(':popover-open')) el.hidePopover(); };
     const show = (target: HTMLElement) => {
       const text = tipOf(target);
-      if (!text) { hide(); return; }
-      hide();
-      at = target;
+      if (!text || !target.isConnected) { hide(); return; }
       el.textContent = text;
       el.showPopover();
       // below the element (centred under a button, from the left edge of a title), or above it when there is no room, and inside the window
@@ -32,11 +34,13 @@ export function TipHost() {
       el.style.left = `${Math.max(8, Math.min(left, window.innerWidth - el.offsetWidth - 8))}px`;
       el.style.top = `${below + el.offsetHeight > window.innerHeight - 8 ? a.top - 6 - el.offsetHeight : below}px`;
     };
+    // not at once: a pointer only passing over shows nothing
+    const wait = (target: HTMLElement) => { hide(); at = target; timer = window.setTimeout(() => show(target), DELAY); };
     const find = (node: EventTarget | null) => (node instanceof Element ? node.closest<HTMLElement>('[data-tip]') : null);
-    const over = (e: Event) => { const t = find(e.target); if (!t) hide(); else if (t !== at) show(t); };
-    const focus = (e: Event) => { const t = find(e.target); if (t?.matches(':focus-visible')) show(t); };
+    const over = (e: Event) => { const t = find(e.target); if (!t) hide(); else if (t !== at) wait(t); };
+    const focus = (e: Event) => { const t = find(e.target); if (t?.matches(':focus-visible')) wait(t); };
     // Escape closes the tooltip only, not the dialog or panel around it
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && at) { e.preventDefault(); e.stopPropagation(); hide(); } };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && el.matches(':popover-open')) { e.preventDefault(); e.stopPropagation(); hide(); } };
     const events: [string, EventListener][] = [['mouseover', over], ['focusin', focus], ['focusout', hide], ['scroll', hide], ['mousedown', hide], ['keydown', key as EventListener]];
     events.forEach(([name, fn]) => window.addEventListener(name, fn, true));
     document.documentElement.addEventListener('mouseleave', hide);

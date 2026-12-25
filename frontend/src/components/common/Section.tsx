@@ -32,7 +32,7 @@ export function Section({ id, title, hint: about, tabs, tools, fill, children }:
         <h3>{about ? <Tip text={about} focusable>{name}</Tip> : name}</h3>
         {tabs}
         {tools && <div className={fill ? 'sh__tools sh__tools--fill' : 'sh__tools'}>{tools}</div>}
-        <button className="tog" title={hint} aria-label={`${name} ${hint}`} onClick={() => toggle(id)}>
+        <button className="tog" data-tip={hint} aria-label={`${name} ${hint}`} onClick={() => toggle(id)}>
           <Icon name="expand_more" />
         </button>
       </div>

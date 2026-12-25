@@ -14,7 +14,7 @@ export function Bar({ segments, off, marker }: { segments: Segment[]; off?: bool
   const parts = segments.filter((s) => s[4] !== 'mark');
   return (
     <div className={off ? 'bar off' : 'bar'}>
-      {parts.map((s, n) => <i key={s[0]} className={s[1] > 0 && parts.slice(0, n).some((p) => p[1] > 0) ? 'gapped' : undefined} title={s[0]} style={{ width: `${s[1]}%`, background: s[2] }} />)}
+      {parts.map((s, n) => <i key={s[0]} className={s[1] > 0 && parts.slice(0, n).some((p) => p[1] > 0) ? 'gapped' : undefined} data-tip={s[0]} style={{ width: `${s[1]}%`, background: s[2] }} />)}
       {marker != null && marker > 0 && marker < 100 && <u className="mk" style={{ left: `${marker}%` }} />}
     </div>
   );

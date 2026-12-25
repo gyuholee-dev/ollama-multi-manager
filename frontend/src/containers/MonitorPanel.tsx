@@ -46,7 +46,7 @@ export function MonitorPanel({ id }: { id: number }) {
     <>
       {!full && <button type="button" className="inline" aria-label={t('im.side')} data-tip={t('im.side')} onClick={() => useUiStore.getState().setPanelSide(side === 'left' ? 'right' : 'left')}><Icon name="swap_horiz" /></button>}
       {!full && <button type="button" className="inline" aria-label={t('im.detach')} data-tip={t('im.detach')} onClick={() => detachMonitor(id)}><Icon name="open_in_new" /></button>}
-      <button type="button" className="inline" aria-label={t('btn.close')} title={t('btn.close')} onClick={closePanel}><Icon name="close" /></button>
+      <button type="button" className="inline" aria-label={t('btn.close')} data-tip={t('btn.close')} onClick={closePanel}><Icon name="close" /></button>
     </>
   );
   return <MonitorFrame id={id} view={view} ready={ready} removed={t('im.removedPanel')} buttons={buttons} embedded />;

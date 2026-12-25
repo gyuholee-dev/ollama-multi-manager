@@ -28,7 +28,7 @@ function DownloadRow({ task }: { task: PullTask }) {
     <div className="mrow mrow--dl" id={`dl-${task.id}`} data-s={task.status}>
       <span className="mrow__title">
         <a className="inline mrow__icon" href={`https://ollama.com/library/${encodeURI(task.model)}`} target="_blank" rel="noopener noreferrer" aria-label={t('mdl.library')} data-tip={t('mdl.library')}><Icon name="open_in_new" /></a>
-        <span className="mrow__name" data-copy-area="">{task.model}</span><span className="sub mrow__size" title={sizeHint}>{text}</span>
+        <span className="mrow__name" data-copy-area="">{task.model}</span><span className="sub mrow__size" data-tip={sizeHint}>{text}</span>
       </span>
       <span className="mrow__acts">
         <button type="button" className="inline" aria-label={t(off ? 'btn.resume' : 'btn.pause')} data-tip={t(off ? 'btn.resume' : 'btn.pause')} onClick={() => void pullAction(task.id, off ? 'resume' : 'pause')}><Icon name={off ? 'play_arrow' : 'pause'} /></button>
@@ -52,10 +52,10 @@ function RawBlock({ title, text }: { title: string; text: string }) {
     <>
       <div className="kv raw">
         <span className="raw__title">
-          <button type="button" className="inline" aria-expanded={open} aria-label={title} title={title} onClick={() => setOpen(!open)}><Chevron open={open} /></button>
+          <button type="button" className="inline" aria-expanded={open} aria-label={title} onClick={() => setOpen(!open)}><Chevron open={open} /></button>
           <label onClick={() => setOpen(!open)}>{title}</label>
         </span>
-        <button type="button" className={done ? 'inline inline--done' : 'inline'} aria-label={t('btn.copy')} title={done ? t('btn.copied') : t('btn.copy')} onClick={() => void copy()}><Icon name={done ? 'check' : 'content_copy'} /></button>
+        <button type="button" className={done ? 'inline inline--done' : 'inline'} aria-label={t('btn.copy')} onClick={() => void copy()}><Icon name={done ? 'check' : 'content_copy'} /></button>
       </div>
       <Slide open={open}><pre className="raw__text" data-copy-area="">{text}</pre></Slide>
     </>
@@ -112,8 +112,8 @@ function ModelRow({ model, onEdit }: { model: InstalledModel; onEdit: () => void
           ? <span className="mrow__icon mrow__branch" aria-hidden="true"><Icon name="subdirectory_arrow_right" /></span>
           : <a className="inline mrow__icon" href={`https://ollama.com/library/${encodeURI(model.name)}`} target="_blank" rel="noopener noreferrer" aria-label={t('mdl.library')} data-tip={t('mdl.library')}><Icon name="open_in_new" /></a>}
         <span className="mrow__name" data-copy-area="">{model.name}</span>
-        <span className="sub mrow__size" title={sizeTitle(model.size)}>· {sizeText(model.size)}</span>
-        {parent && <span className="mrow__chip" title={normModel(parent) === normModel(model.name) ? undefined : t('mdl.derivedFrom', { n: parent })}>{t('mdl.derived')}</span>}
+        <span className="sub mrow__size" data-tip={sizeTitle(model.size)}>· {sizeText(model.size)}</span>
+        {parent && <span className="mrow__chip" data-tip={normModel(parent) === normModel(model.name) ? undefined : t('mdl.derivedFrom', { n: parent })}>{t('mdl.derived')}</span>}
       </span>
       <span className="mrow__acts">
         <button type="button" className={cloning ? 'inline inline--on' : 'inline'} aria-expanded={cloning} aria-label={t('mdl.clone')} data-tip={t('mdl.clone')} onClick={() => setCloning(!cloning)}><Icon name="control_point_duplicate" /></button>

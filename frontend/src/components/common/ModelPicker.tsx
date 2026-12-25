@@ -30,7 +30,7 @@ export function ModelPicker({ value, onChange }: { value: string[]; onChange: (m
               const id = `pick-${m.name}`;
               return (
                 <div className="fld" key={m.name}>
-                  <label className="fld__label" htmlFor={id} title={sizeTitle(m.size)}>{m.name} · {sizeText(m.size)}</label>
+                  <label className="fld__label" htmlFor={id} data-tip={sizeTitle(m.size)}>{m.name} · {sizeText(m.size)}</label>
                   <input id={id} className="sw" type="checkbox" role="switch" checked={picked.has(normModel(m.name))} onChange={(e) => toggle(m.name, e.target.checked)} />
                 </div>
               );

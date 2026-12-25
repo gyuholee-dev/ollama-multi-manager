@@ -64,9 +64,9 @@ export function PageTitle({ children, onClose, onBack }: { children: ReactNode; 
   const t = useT();
   return (
     <h3>
-      {onBack && <button type="button" className="inline" aria-label={t('mdl.back')} title={t('mdl.back')} onClick={onBack}><span className="material-icons">chevron_left</span></button>}
+      {onBack && <button type="button" className="inline" aria-label={t('mdl.back')} data-tip={t('mdl.back')} onClick={onBack}><span className="material-icons">chevron_left</span></button>}
       {onBack && ' '}<span className="ttl">{children}</span>
-      {' '}<button type="button" className="inline" style={{ float: 'right' }} aria-label={t('btn.close')} title={t('btn.close')} onClick={onClose}><span className="material-icons">close</span></button>
+      {' '}<button type="button" className="inline" style={{ float: 'right' }} aria-label={t('btn.close')} data-tip={t('btn.close')} onClick={onClose}><span className="material-icons">close</span></button>
     </h3>
   );
 }

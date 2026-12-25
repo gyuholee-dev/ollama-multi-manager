@@ -20,7 +20,7 @@ function LoadedList({ loaded, keep }: { loaded: LoadedView[]; keep: number }) {
     <>
       {loaded.map((x) => (
         <div className="model" key={x.name} style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-          <span title={x.name} data-copy-area="">{x.name}</span><span className="sub">{expAt(x.exp, keep, t)}</span>
+          <span data-tip={x.name} data-copy-area="">{x.name}</span><span className="sub">{expAt(x.exp, keep, t)}</span>
         </div>
       ))}
     </>
@@ -53,7 +53,7 @@ function Buttons({ i }: { i: InstanceView }) {
         : <button className="small" disabled={busy} onClick={() => void changeState(i.id, 'stopped')}>{t('btn.stop')}</button>}
       {monitorButton}
       <button className="small" disabled={busy} onClick={details}>{t('btn.details')}</button>
-      <button className="small del" disabled={!idle} title={idle ? undefined : t('del.disabled')} onClick={() => void removeInstance(i.id)}>{t('btn.delete')}</button>
+      <button className="small del" disabled={!idle} data-tip={idle ? undefined : t('del.disabled')} onClick={() => void removeInstance(i.id)}>{t('btn.delete')}</button>
     </div>
   );
 }
